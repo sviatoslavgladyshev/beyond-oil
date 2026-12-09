@@ -82,9 +82,20 @@ strong{font-weight:660}
 .refs.big p{font-size:20px}
 .mark-past{color:#E3B77C}.mark-now{color:#F5F1E8}.mark-next{color:#A9C2A0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#s19b .refs{top:132px}#s19b .refs p{margin-bottom:9px}
+#s20b .refs{top:132px}#s20b .refs p{margin-bottom:9px}
 [data-panel],[data-panel].vis{transition:none}
 [data-grow]{transform-box:fill-box;transform-origin:left}
 .measure b{transform-origin:left}
 .slide aside{display:none}
 #strip{transition:background .5s}
+.goals{position:absolute;left:80px;top:232px;width:1440px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.goals>div{border-top:8px solid var(--c);padding-top:20px}
+.goals h3{font-family:var(--display);font-weight:400;font-size:35px;line-height:1.14;min-height:124px}
+.goals p{font-size:24px;min-height:136px}
+.dep{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.dep .measure{grid-template-columns:1fr 92px;font-size:30px}
+.dep p{font-size:23px}
+.pillar{border-top:8px solid;padding:20px 24px 20px 0;min-height:300px}
+.pillar h3{font-size:31px}.pillar p{margin-top:10px;font-size:27px}
+.concl p{display:grid;grid-template-columns:430px 1fr 330px;gap:26px;align-items:baseline;font-size:24px;padding:20px 0}
+.concl .cite{margin:0;text-align:right}

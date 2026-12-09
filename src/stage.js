@@ -8,7 +8,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 const deck = $('#deck'), canvas = $('#world'), still = $('#still'), leads = $('#leads');
 const slides = $$('.slide');
-const SECTIONS = ['Question', 'Heritage', 'Infrastructure and visibility', 'Economic continuity', 'Synthesis'];
+const SECTIONS = ['Question', 'Heritage', 'Material future', 'Spectacle and recognition', 'Petroleum foundations', 'Conclusion'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('nomotion');
 const OUT = 'cubic-bezier(.22,1,.36,1)', MOVE = 'cubic-bezier(.62,0,.18,1)';
 
@@ -195,7 +195,7 @@ function go(i, n = 0, instant = false) {
   const ui = (s.dataset.ui || (s.dataset.dark === '1' ? 'dark' : 'light')).split(' ');
   document.body.classList.toggle('dark', ui[Math.min(n, ui.length - 1)] === 'dark');
   document.body.classList.toggle('strip', 'shot' in s.dataset || 'strip' in s.dataset);
-  $('#pageno').textContent = `${s.dataset.n} / 19`;
+  $('#pageno').textContent = `${s.dataset.n} / 20`;
   $$('#secs button').forEach((b, j) => b.setAttribute('aria-current', String(j === +s.dataset.sec)));
   $('#live').textContent = s.dataset.title;
   try { history.replaceState(null, '', `${location.search}#${i + 1}${n ? '.' + n : ''}`); } catch { /* some browsers refuse this for local files */ }

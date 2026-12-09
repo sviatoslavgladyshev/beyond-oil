@@ -56,7 +56,7 @@ export function viewer({ deck, slides, steps, SECTIONS, go: show, resize }) {
     cur = n;
     show(stops[n].i, stops[n].n, !!opts.instant);
     renderInk();
-    $('count').innerHTML = `${numberOf(stops[n].i)} <i>/ 19</i>`;
+    $('count').innerHTML = `${numberOf(stops[n].i)} <i>/ 20</i>`;
     $('bprev').disabled = n === 0;
     $('bnext').disabled = n === N - 1;
     chapters.forEach((c, i) => {

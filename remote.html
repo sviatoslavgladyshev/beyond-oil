@@ -166,7 +166,7 @@ button:disabled{opacity:.3}
 
   function show() {
     const s = slides[n];
-    $('count').innerHTML = s ? `${s.no} <i>/ 19</i>` : '';
+    $('count').innerHTML = s ? `${s.no} <i>/ 20</i>` : '';
     $('prev').disabled = n <= 0;
     $('next').disabled = slides.length && n >= slides.length - 1;
     $('black').classList.toggle('on', black);
@@ -395,7 +395,7 @@ button:disabled{opacity:.3}
   function showPad() {
     const s = slides[n];
     if (s) big.style.backgroundImage = `url(thumbs/${s.id}.jpg)`;
-    $('pcount').textContent = s ? `${s.no} / 19` : '';
+    $('pcount').textContent = s ? `${s.no} / 20` : '';
     $('pprev').disabled = n <= 0; $('pnext').disabled = slides.length && n >= slides.length - 1;
     drawInk();
   }

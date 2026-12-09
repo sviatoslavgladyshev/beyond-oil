@@ -20,7 +20,10 @@ export const SHOTS = {
   energyUp:  { p:[162,17,62],  t:[178,1.5,-3],f:34, o:[0,62] },
   finance:   { p:[225,20,146], t:[236,4,0],   f:34, o:[180,262] },
   finance2:  { p:[225,27,206], t:[236,4,0],   f:34, o:[180,326] },
-  under:     { p:[12,1,46],    t:[14,-3.2,8], f:36, o:[370,0] },
+  reyAll:    { p:[499,9,88],   t:[499,-1,6],  f:34, o:[0,110] },
+  reySteel:  { p:[470,12,56],  t:[480,3,0],   f:38, o:[-30,150] },
+  reyWell:   { p:[521,1,48],   t:[526,-4,8],  f:37, o:[0,62] },
+  rig:       { p:[-44,6,44],   t:[-12,6,2],   f:40, o:[0,200] },
   whole:     { p:[262,66,118], t:[132,-6,0],  f:42, o:[0,0] },
   wholeLow:  { p:[-42,16,62],  t:[92,-4,0],   f:40, o:[0,165] },
 };
@@ -57,12 +60,15 @@ export class World {
       ground:M(0xDDCDB2), wall:M(0xF3EEE3), wall2:M(0xE4D5BC), terra:M(0xC39A74), olive:M(C.olive), trunk:M(0x8E7757),
       black:M(0x2B3134,{roughness:.6}), steel:M(0x8C9090,{roughness:.5}), blue:M(C.blue,{roughness:.35}), glass:M(0x7FA0AA,{roughness:.2}),
       panel:M(0x28404B,{roughness:.25}), pipe:M(C.bronze,{roughness:.38,metalness:.35,flatShading:false,emissive:0xC98A3A,emissiveIntensity:0}),
-      s1:M(0xCDB994), s2:M(0xB79F79), s3:M(0x9A8465), s4:M(0x5C5044), res:M(0x1D2123,{roughness:.4}), line:M(0xA68A64), co2:M(0x8FB4C2,{roughness:.4,flatShading:false}),
+      s1:M(0xCDB994), s2:M(0xB79F79), s3:M(0x9A8465), s4:M(0x5C5044), res:M(0x1D2123,{roughness:.4}), line:M(0xA68A64), co2:M(0x8FB4C2,{roughness:.4,flatShading:false,emissive:0x4FA3C4,emissiveIntensity:0}), up:M(C.bronze,{roughness:.38,metalness:.35,flatShading:false,emissive:0xE09A3E,emissiveIntensity:0}), hot:new THREE.MeshBasicMaterial({color:0xE8843C}),
       lamp:new THREE.MeshBasicMaterial({color:0xF2D29B}),
     };
-    this.time={value:-1}; this.m.pipe.onBeforeCompile=s=>{ s.uniforms.uT=this.time;
-      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vPX;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPX=position.x;');
-      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vPX; uniform float uT;').replace('#include <emissivemap_fragment>','if(uT>=0.){ float q=fract((vPX-uT*16.)/52.); totalEmissiveRadiance*=.72+1.15*smoothstep(.62,.97,q)*(1.-smoothstep(.97,1.,q)); }'); };
+    // a pulse of light runs along each pipe; s is the distance travelled along it
+    this.time={value:-1};
+    const pulse=(m,s,v,len)=>{ m.customProgramCacheKey=()=>s+len; m.onBeforeCompile=q=>{ q.uniforms.uT=this.time;
+      q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying float vS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvS='+s+';');
+      q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying float vS; uniform float uT;').replace('#include <emissivemap_fragment>',`if(uT>=0.){ float q=fract((vS-uT*${v})/${len}); totalEmissiveRadiance*=.72+1.15*smoothstep(.62,.97,q)*(1.-smoothstep(.97,1.,q)); }`); }; };
+    pulse(this.m.pipe,'position.x','16.','52.'); pulse(this.m.co2,'position.x-position.y','7.','15.'); pulse(this.m.up,'position.x+position.y','7.','15.');
     this.b = {}; this.build(); this.flush();
     this.hemi = new THREE.HemisphereLight(0xffffff,0xcdb894,1.5); this.s.add(this.hemi);
     this.sun = new THREE.DirectionalLight(0xfff3df,2.5); this.sun.castShadow = true;
@@ -91,7 +97,7 @@ export class World {
     return k*(1.4+5.2*Math.pow(rd(x*.052+z*.06+Math.sin(x*.021)*1.6),1.7)+2.2*rd(x*.13-z*.09)+1.2*Math.sin(x*.03));
   }
   flush(){ for(const k in this.b){ const a=mergeGeometries(this.b[k]); a.computeVertexNormals(); if(k==='pipe'||k==='s1'){} const me=new THREE.Mesh(a,this.m[k]);
-      me.castShadow=!/^s\d|ground|res|lamp/.test(k); me.receiveShadow=k!=='lamp'; this.s.add(me); } this.b={}; }
+      me.castShadow=!/^s\d|ground|res|lamp|hot/.test(k); me.receiveShadow=k!=='lamp'; this.s.add(me); } this.b={}; }
 
   build(){
     const X0=-34,X1=270,ZB=-46,ZF=13;
@@ -112,7 +118,7 @@ export class World {
     for(let x=12;x<262;x+=12){ const q=new THREE.CylinderGeometry(.56,.56,.28,14); q.rotateZ(Math.PI/2); this.g('pipe',q,x,-2.3,ZF+.35); }
     // risers that tap the line at each station
     for(const [x,z] of [[0,9],[44,9.5],[70,9.5],[92,9],[132,9.5],[173,9.5],[208,9.5],[240,9]]) this.tube('pipe',[[x,-2.3,ZF+.35],[x,-1,ZF+.35],[x,.35,ZF-.1],[x,.35,z]],.2,8,24);
-    this.oil(); this.oasis(); this.greening(); this.coast(); this.masdar(); this.energy(); this.expo(); this.finance();
+    this.oil(); this.oasis(); this.greening(); this.coast(); this.masdar(); this.energy(); this.expo(); this.finance(); this.reyadah();
     // a road that ties the stations together
     this.box('wall2',118,.02,-12.4,292,.06,1.5); for(let x=-24;x<262;x+=3) this.box('wall',x,.07,-12.4,1.1,.03,.09);
   }
@@ -194,10 +200,44 @@ export class World {
     for(const [x,z,w,h] of [[231,-3,2.6,9],[256,-4,2.8,12],[260,-6,2.4,8],[256.6,3,2.8,5]]){ this.box('wall',x,0,z,w,h,w); for(let y=1;y<h;y+=1.2) this.box('panel',x,y,z,w+.04,.36,w+.04); }
     this.box('blue',243,.03,10.4,36,.06,5);
   }
+  // Al Reyadah, on a block of its own: steelworks, capture, buried pipeline, reservoir, recovered oil
+  reyadah(){
+    const A=456,B=544,ZF=13,ZB=-20,cx=(A+B)/2,w=B-A; this.box('ground',cx,-.3,(ZF+ZB)/2,w,.3,ZF-ZB);
+    let y=-.3; [['s1',1.1],['s2',2.2],['s1',1],['s3',2.6],['s2',1.1],['s4',4.2]].forEach(([m,h],i)=>{ y-=h; this.box(m,cx,y,(ZF+ZB)/2+(i%2?.12:0),w+(i%2?.2:0),h,ZF-ZB); });
+    // steelworks: long mill halls, reduction tower, stacks, conveyor, hot metal
+    for(let i=0;i<3;i++){ const z=-11+i*5.2; this.box('wall',465,0,z,14,4,4.6); for(let x=459.4;x<=471;x+=2.8){ const q=new THREE.CylinderGeometry(1.1,1.1,4.6,3); q.rotateX(-Math.PI/2); this.g('steel',q,x,4.3,z); } for(let x=459.5;x<=471;x+=2.3) this.box('panel',x,1.2,z+2.32,1.3,1.5,.06); }
+    this.box('hot',465,.5,1.8,9,.35,.12); this.box('hot',472.1,.6,-5.8,.1,1.6,2.2);
+    for(const [a,b] of [[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]]) this.box('black',476.5+a,0,-5+b,.3,17,.3);
+    for(let k=2.5;k<17.5;k+=2.5) this.box('black',476.5,k,-5,3.9,.16,3.9);
+    this.cyl('steel',476.5,3,-5,1.35,12.5,1.1,20); this.cyl('terra',476.5,1.2,-5,.4,2,1.3,20); this.rod('steel',[463,1,-15],[476,16.4,-6],.4);
+    for(const [x,h] of [[460,13],[464.5,15.5],[469,13]]){ this.cyl('wall',x,0,-15.5,.7,h,.5,16); this.cyl('terra',x,h-1.2,-15.5,.56,.7,.54,16); }
+    // capture: gas duct, absorber columns, compressors
+    this.tube('co2',[[477.6,14,-4],[480,14.6,-3],[483,13,-2],[484.5,11.6,-2]],.42,10,30);
+    for(const [x,z,r,h] of [[484.5,-2,1.25,11.5],[488.4,-3.4,.95,9]]){ this.cyl('wall',x,0,z,r,h,r,24); this.g('wall',new THREE.SphereGeometry(r,20,8,0,6.3,0,1.57),x,h,z); for(let k=2;k<h;k+=2.4) this.cyl('steel',x,k,z,r+.22,.14,r+.22,24); }
+    for(let i=0;i<3;i++){ const q=new THREE.CylinderGeometry(.75,.75,3.2,16); q.rotateX(Math.PI/2); this.g('steel',q,484.6+i*2.3,1.1,4.4); this.box('black',484.6+i*2.3,0,4.4,1,.5,2.6); }
+    this.tube('co2',[[484.5,.8,-.6],[484.8,.7,2],[486.8,.7,6.4],[490.5,.7,8]],.26,10,30);
+    // the buried pipeline, then down the injection well
+    this.tube('co2',[[490.5,.7,8],[491.6,.7,11],[492,.4,ZF+.5],[492.3,-1.6,ZF+.55],[494,-2.7,ZF+.55],[500,-2.8,ZF+.55],[508,-2.8,ZF+.55],[515,-2.8,ZF+.55],[517.4,-3.2,ZF+.55],[518,-5,ZF+.55],[518,-8,ZF+.55],[518,-10.4,ZF+.55]],.42,12,240);
+    for(let x=496;x<516;x+=4){ const q=new THREE.CylinderGeometry(.56,.56,.28,14); q.rotateZ(Math.PI/2); this.g('steel',q,x,-2.8,ZF+.55); }
+    this.box('steel',518,0,ZF-1.6,1.6,1.5,1.6); this.cyl('co2',518,-3.2,ZF+.55,.2,4.2,.2,10);
+    for(let i=0;i<9;i++) this.tree(495+i*2.4,-9+(i*37%11),.8);
+    // reservoir: dark rock holding oil; carbon dioxide spreads from the left and drives oil to the right
+    const lens=(m,x,yy,a,b,z,d=.4)=>{ const q=new THREE.CylinderGeometry(1,1,d,48); q.rotateX(Math.PI/2); q.scale(a,b,1); this.g(m,q,x,yy,z); };
+    lens('res',525.5,-10.3,14.5,1.75,ZF+.1); lens('up',531.5,-10.35,5.2,1,ZF+.22);
+    const pm=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.4,48).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x8FB4C2,emissive:0x4FA3C4,emissiveIntensity:.35,roughness:.6})); pm.position.set(518.6,-10.35,ZF+.3); pm.scale.set(6.2,1.12,1); this.s.add(pm); this.plume=pm;
+    // the oil comes up, through a wellhead and away to storage
+    this.tube('up',[[533.5,-10.3,ZF+.55],[533.5,-6,ZF+.55],[533.5,-2,ZF+.55],[533.5,.5,ZF+.45],[534,1.2,ZF-1],[535,1.2,8],[537,1.2,3]],.42,12,160);
+    this.box('black',533.5,0,ZF-2.2,1.5,1.3,1.5);
+    // pump jack
+    this.rod('black',[527.4,0,4.6],[528.6,4.6,5.5],.16); this.rod('black',[529.8,0,4.6],[528.6,4.6,5.5],.16); this.rod('black',[527.4,0,6.4],[528.6,4.6,5.5],.16); this.rod('black',[529.8,0,6.4],[528.6,4.6,5.5],.16);
+    this.rod('terra',[524.6,4,5.5],[532.4,5.4,5.5],.26); this.box('terra',532.5,4,5.5,.7,2.1,.7); this.rod('steel',[532.8,0,5.5],[532.8,4.2,5.5],.06); this.box('steel',524.6,0,5.5,2,1.7,1.6);
+    for(const [x,z] of [[538.4,-1.5],[538.4,-7.6],[531.6,-7.6]]){ this.cyl('wall',x,0,z,2.5,2.9,2.5,30); this.cyl('wall2',x,2.9,z,2.54,.18,2.3,30); }
+  }
   // the live parts: pod cars shuttle on their only route, and a pulse runs along the pipeline
   get podX(){ return this.pods[0].position.x; }
   tick(t){
     this.time.value=t;
+    const g=1-Math.pow(1-Math.min(1,(t%9)/7),2); this.plume.scale.x=2.2+4*g;
     if(!this.glow){ const k=.5-.5*Math.cos(t*.42); for(const p of this.pods) p.position.x=p.userData.x+k*2.6; this.r.shadowMap.needsUpdate=true; }
   }
   size(w,h,dpr){ this.r.setPixelRatio(dpr); this.r.setSize(w,h,false); }
@@ -206,7 +246,7 @@ export class World {
     this.s.background.copy(this.bgL).lerp(this.bgD,k); this.s.fog.color.copy(this.s.background);
     const d=this.cam.position.distanceTo(new THREE.Vector3(tx,0,0)); this.s.fog.near=d*1.15+18; this.s.fog.far=d*2.6+110;
     this.hemi.intensity=e(1.75,.62,k); this.sun.intensity=e(2.15,.95,k); this.sun.color.setHex(0xfff3df).lerp(new THREE.Color(0x9fb8c4),k);
-    this.m.pipe.emissiveIntensity=this.glow*1.15;
+    this.m.pipe.emissiveIntensity=this.glow*1.15; this.m.co2.emissiveIntensity=this.glow*.95; this.m.up.emissiveIntensity=this.glow*1.05;
     const x=Math.round(tx/6)*6, wide=d>90?1:0, key=x+wide*1e4; if(key!==this.sx){ this.sx=key; const c=this.sun.shadow.camera, w=wide?165:62; c.left=-w;c.right=w;c.top=w*.8;c.bottom=-w*.8;c.far=wide?520:260;c.updateProjectionMatrix();
       const K=wide?2.2:1; this.sun.target.position.set(wide?118:x,0,0); this.sun.position.set((wide?118:x)-48*K,58*K,42*K); this.sun.updateMatrixWorld(); this.sun.target.updateMatrixWorld(); this.r.shadowMap.needsUpdate=true; }
     this.r.render(this.s,this.cam);
