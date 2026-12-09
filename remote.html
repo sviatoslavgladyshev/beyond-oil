@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Remote · Beyond Oil</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#f5f5f7;--ink2:rgba(235,235,245,.62);--ink3:rgba(235,235,245,.36)}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{display:flex;flex-direction:column;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));touch-action:manipulation;-webkit-user-select:none;user-select:none}
+header{display:flex;align-items:center;gap:8px;font-size:13px;min-height:22px}
+#dot{width:6px;height:6px;border-radius:50%;background:#ff9f0a;flex:none;transition:background .3s}
+#dot.ok{background:#30d158}#dot.bad{background:#ff453a}
+#dot.sent{animation:sent .5s ease}
+@keyframes sent{0%{transform:scale(1)}40%{transform:scale(2.2)}100%{transform:scale(1)}}
+#status{flex:1;min-width:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#count{font-variant-numeric:tabular-nums;color:var(--ink2)}
+#count i{font-style:normal;color:var(--ink3)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+#thumb{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:10px;background:#fff center/cover no-repeat;touch-action:none;overflow:hidden}
+#ldot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ff3b30 26%,rgba(255,59,48,.7) 42%,rgba(255,59,48,0) 72%);opacity:0;pointer-events:none}
+#ldot.on{opacity:1}
+#lhint{flex:none;margin-top:-8px;font-size:12px;color:var(--ink3);text-align:center}
+#lhint:empty{display:none}
+#notes{white-space:pre-line;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;font-size:17px;line-height:1.42;letter-spacing:-.01em;color:var(--ink);-webkit-user-select:text;user-select:text}
+#notes h1{display:none}
+nav{display:grid;grid-template-columns:1fr 2.2fr;gap:8px;flex:none}
+button{all:unset;box-sizing:border-box;display:grid;place-items:center;cursor:pointer;transition:transform .16s,opacity .2s,background .16s}
+nav button{height:96px;border-radius:16px;font-size:17px;font-weight:600}
+nav button:active{transform:scale(.98)}
+#next{background:#f5f5f7;color:#000}
+#next:active{background:#fff}
+#prev{background:#1c1c1e;color:var(--ink)}
+button:disabled{opacity:.3}
+#tools{display:flex;justify-content:space-between;flex:none;padding:0 4px}
+#tools button{height:30px;font-size:13px;color:var(--ink2)}
+#black.on{color:#fff;font-weight:600}
+#joined{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;opacity:0;pointer-events:none}
+#joined svg{width:72px;height:72px;fill:#30d158}
+#joined path{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+#joined b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+#joined.on{animation:jfade 1.7s ease both}
+#joined.on svg{animation:jpop .5s cubic-bezier(.34,1.4,.64,1) both}
+#joined.on path{animation:jdraw .36s .2s ease forwards}
+@keyframes jfade{0%{opacity:0}8%,75%{opacity:1}100%{opacity:0}}
+@keyframes jpop{from{transform:scale(.5)}to{transform:none}}
+@keyframes jdraw{to{stroke-dashoffset:0}}
+#sheet{position:fixed;inset:0;z-index:5;background:#000;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;display:none;font-size:15px;line-height:1.42;-webkit-user-select:text;user-select:text}
+#sheet.on{display:block}
+#sheet header{justify-content:space-between;margin-bottom:18px}
+#sheet h2{margin:0;font-size:17px;font-weight:600}
+#sheet button{display:inline-grid;color:#0a84ff;font-size:15px}
+#sheet p{color:var(--ink2);margin:0 0 16px;font-size:14px}
+#sheet ol{padding-left:20px;margin:0 0 16px}
+#sheet li{margin-bottom:12px}
+#sheet code{display:block;margin:7px 0 6px;padding:9px 11px;border-radius:9px;background:#1c1c1e;font:12px ui-monospace,Menlo,monospace;word-break:break-all}
+#bigpad{background:#4E057E!important;color:#fff!important;font-weight:600;padding:0 14px;border-radius:15px}
+/* full-screen pad for the laser and the pen; on an upright phone it is turned on its side to be big */
+#pad{position:fixed;left:0;top:0;z-index:6;display:none;background:#000;width:100vw;height:100vh;height:100dvh}
+#pad.on{display:flex}
+#pad.turn{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+#pad{gap:10px;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#pad.turn{padding:10px max(10px,env(safe-area-inset-bottom)) 10px max(10px,env(safe-area-inset-top))}
+#area{flex:1;min-width:0;display:grid;place-items:center}
+#big{position:relative;flex:none;border-radius:8px;background:#fff center/cover no-repeat;touch-action:none;overflow:hidden}
+#big svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#big path{fill:none;stroke-width:.0037;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+#bdot{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ff3b30 26%,rgba(255,59,48,.7) 42%,rgba(255,59,48,0) 72%);opacity:0;pointer-events:none}
+#bdot.on{opacity:1}
+#side{flex:none;width:112px;display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;gap:8px 6px}
+#side button{width:50px;min-height:40px;border-radius:12px;background:#1c1c1e;color:var(--ink);font-size:12px;font-weight:600;flex:none}
+#side button.on{background:#f5f5f7;color:#000}
+#side .sw{width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid transparent}
+#side .sw.on{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+#side hr{grid-column:1/-1;width:90%;border:0;border-top:1px solid #333;margin:2px 0}
+#side .wide{grid-column:1/-1;width:104px}
+#pcount{grid-column:1/-1;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (min-width:760px) and (min-height:500px),(orientation:landscape){
+  body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px 24px;padding-left:calc(20px + env(safe-area-inset-left));padding-right:calc(20px + env(safe-area-inset-right))}
+  header{grid-column:1/-1}
+  main{display:contents}
+  #thumb{grid-column:1;grid-row:2;align-self:start;max-height:100%}
+  #lhint{display:none}
+  #notes{grid-column:2;grid-row:2/5}
+  nav{grid-column:1;grid-row:3}
+  #tools{grid-column:1;grid-row:4}
+}
+@media (orientation:landscape) and (max-height:500px){nav button{height:60px}#notes{font-size:15px}}
+</style>
+</head>
+<body>
+<header><span id="dot"></span><span id="status">Connecting…</span><span id="count"></span></header>
+<main>
+  <div id="thumb" role="img" aria-label="Current slide. Drag to point with the laser"><i id="ldot"></i></div>
+  <div id="lhint">Drag on the slide to point</div>
+  <div id="notes"></div>
+</main>
+<nav>
+  <button id="prev" aria-label="Previous slide">Back</button>
+  <button id="next">Next</button>
+</nav>
+<div id="tools">
+  <button id="black">Black</button>
+  <button id="first">First</button>
+  <button id="bigpad">Draw · Point</button>
+  <button id="watch">Watch</button>
+</div>
+
+<div id="pad" role="dialog" aria-label="Laser and pen">
+  <div id="area"><div id="big"><svg viewBox="0 0 1 0.5625" preserveAspectRatio="none"></svg><i id="bdot"></i></div></div>
+  <div id="side">
+    <button id="mlaser" class="on">Laser</button>
+    <button id="mpen">Pen</button>
+    <button class="sw" data-c="r" style="background:#FF3B30" aria-label="Red"></button>
+    <button class="sw" data-c="b" style="background:#0D40A6" aria-label="Blue"></button>
+    <button class="sw" data-c="g" style="background:#188038" aria-label="Green"></button>
+    <button class="sw" data-c="y" style="background:#F9AB00" aria-label="Yellow"></button>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+    <hr>
+    <button id="pprev">Back</button>
+    <button id="pnext">Next</button>
+    <span id="pcount"></span>
+    <button id="pdone" class="wide">Done</button>
+  </div>
+</div>
+
+<div id="joined"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 8 8 15-17"/></svg><b>Connected</b></div>
+
+<div id="sheet" role="dialog" aria-label="Apple Watch setup">
+  <header><h2>Apple Watch</h2><button id="close">Done</button></header>
+  <p>The watch uses two Shortcuts on your iPhone. You only set this up once.</p>
+  <ol>
+    <li>Open <b>Shortcuts</b> on your iPhone and tap <b>+</b>.</li>
+    <li>Add the action <b>Get Contents of URL</b> and paste this address:
+      <code id="unext"></code><button id="cnext">Copy</button></li>
+    <li>Name it <b>Next slide</b>. In its details, turn on <b>Show on Apple Watch</b>.</li>
+    <li>Make a second shortcut called <b>Back</b> with this address:
+      <code id="uprev"></code><button id="cprev">Copy</button></li>
+    <li>On the watch, open <b>Shortcuts</b>, or add it to your watch face for one-tap access.</li>
+  </ol>
+  <p>Each tap takes a second or two. “New code” on the computer means setting these up again.</p>
+</div>
+
+<script src="assets/laser-link.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const room = location.hash.slice(1);
+  const RELAY = 'https://ntfy.sh/';
+  const me = Math.random().toString(36).slice(2, 7);
+  const ua = navigator.userAgent;
+  const myName = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad'
+    : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android phone' : 'Android tablet') : 'Browser remote';
+  let slides = [], n = 0, black = false, live = false, seen = new Set(), wait;
+
+  const status = (text, cls = '') => { $('status').textContent = text; $('dot').className = cls; };
+  if (!/^beyondoil-[0-9a-f]{32}$/.test(room)) { status('Scan the QR code on your computer', 'bad'); return; }
+
+  function show() {
+    const s = slides[n];
+    $('count').innerHTML = s ? `${s.no} <i>/ 20</i>` : '';
+    $('prev').disabled = n <= 0;
+    $('next').disabled = slides.length && n >= slides.length - 1;
+    $('black').classList.toggle('on', black);
+    if (!s) return;
+    $('thumb').style.backgroundImage = `url(thumbs/${s.id}.jpg)`;
+    const notes = $('notes'); notes.textContent = '';
+    const h = document.createElement('h1'); h.textContent = s.title;
+    notes.append(h, s.notes);
+    notes.scrollTop = 0;
+    if (slides[n + 1]) new Image().src = `thumbs/${slides[n + 1].id}.jpg`;
+    if (typeof showPad === 'function' && $('pad').classList.contains('on')) showPad();
+  }
+  const clamp = v => Math.max(0, Math.min(Math.max(slides.length, 1) - 1, v));
+
+  // Commands go over MQTT first and over ntfy if that is down. The computer answers each one with the
+  // slide it now shows; a command with no answer after 1.5 s is sent again through ntfy, once.
+  let seq = 0, acked = 0, cmdOut = null, cmdIn = null, es = null, esHeard = 0, lastAt = 0;
+  const pending = new Map();
+  const ntfy = body => fetch(`${RELAY}${room}?cache=no`, { method: 'POST', body })
+    .then(r => { if (r.status === 429) status('Relay limit reached · trying the other link', 'bad'); })
+    .catch(() => { if (!cmdOut?.up) status('No connection', 'bad'); });
+  function send(m, retry = true) {
+    const k = ++seq, body = `${m}~${me}~${myName}~${me}.${k}`;
+    const viaLink = cmdOut?.send(body);
+    if (!viaLink) ntfy(body);
+    if (retry) pending.set(k, setTimeout(() => {
+      pending.delete(k);
+      if (k <= acked) return;
+      if (viaLink) ntfy(body);                      // same id: the computer acts on it only once
+      else { live = false; status('Reconnecting…'); }
+    }, 1500));
+  }
+  function ack(mid) {
+    const [who, k] = String(mid || '').split('.');
+    if (who !== me) return;
+    acked = Math.max(acked, +k || 0);
+    pending.forEach((t, j) => { if (j <= acked) { clearTimeout(t); pending.delete(j); } });
+    $('dot').classList.remove('sent'); $('dot').offsetWidth; $('dot').classList.add('sent');   // the computer has the tap
+  }
+  function press(cmd, change) {
+    navigator.vibrate?.(12);
+    change(); show(); send(cmd);
+  }
+  $('next').onclick = () => press('next', () => { n = clamp(n + 1); });
+  $('prev').onclick = () => press('prev', () => { n = clamp(n - 1); });
+  $('first').onclick = () => press('first', () => { n = 0; });
+  $('black').onclick = () => press('black', () => { black = !black; });
+
+  function hello() {
+    send('hello', false);
+    clearTimeout(wait);
+    wait = setTimeout(() => { if (!live) status('Open the talk on your computer', 'bad'); }, 7000);
+  }
+  function onDeck(text) {
+    const [cmd] = String(text).split('~');
+    if (cmd.startsWith('at:')) {
+      const [, i, b, mode, mid] = cmd.split(':');
+      lastAt = Date.now();
+      ack(mid);
+      if (!pending.size) { n = clamp(+i); black = b === '1'; }    // taps still on their way: keep showing where they lead
+      if (!live) celebrate();
+      live = true;
+      status(mode === 'p' ? 'Connected · Presenter' : 'Connected', 'ok'); show();
+    } else if (cmd === 'hi') hello();                             // the computer just came back
+  }
+  function openNtfy() {
+    es?.close();
+    es = new EventSource(`${RELAY}${room}/sse`);
+    esHeard = Date.now();
+    es.onopen = () => { esHeard = Date.now(); hello(); };
+    es.addEventListener('keepalive', () => { esHeard = Date.now(); });
+    es.onerror = () => {
+      if (!cmdIn?.up) { live = false; status('Reconnecting…'); }
+      if (es.readyState === 2) setTimeout(() => { if (es.readyState === 2) openNtfy(); }, 3000);
+    };
+    es.onmessage = e => {
+      esHeard = Date.now();
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (d.event !== 'message' || seen.has(d.id)) return;
+      seen.add(d.id);
+      const [cmd, from] = String(d.message).split('~');
+      if (cmd.startsWith('at:') || cmd === 'hi') return onDeck(d.message);
+      if (from === me || cmd === 'hello' || cmd === 'ping') return;
+      if (cmd === 'next') n = clamp(n + 1);                       // the Apple Watch or another remote
+      else if (cmd === 'prev') n = clamp(n - 1);
+      else if (cmd === 'first') n = 0;
+      else if (cmd === 'black') black = !black;
+      show();
+    };
+  }
+  function connect() {
+    openNtfy();
+    cmdIn = window.laserListen?.(`${room}/down`, onDeck, up => { if (up) hello(); }) || null;
+    cmdOut = window.laserSend?.(`${room}/up`, () => {}) || null;
+  }
+  // after the phone sleeps or changes network, check every link and reopen what is dead
+  function revive() {
+    if (!slides.length) return;
+    if (!es || es.readyState === 2 || Date.now() - esHeard > 60000) openNtfy();
+    cmdIn?.kick(); cmdOut?.kick(); sender?.kick?.();
+    hello();
+  }
+  setInterval(() => { if (es && Date.now() - esHeard > 100000) openNtfy(); }, 15000);
+  addEventListener('online', revive);
+  addEventListener('pageshow', e => { if (e.persisted) revive(); });
+
+  function celebrate() {
+    navigator.vibrate?.([15, 40, 15]);
+    $('joined').classList.remove('on'); $('joined').offsetWidth; $('joined').classList.add('on');
+  }
+  // tells the computer this page is still here (and learns that the computer is), and that it has left
+  setInterval(() => {
+    if (document.hidden || !slides.length) return;
+    if (cmdOut?.up) send('ping', false); else if (live && Date.now() - lastAt > 80000) send('ping', false);   // spare the ntfy daily limit
+    if (live && Date.now() - lastAt > 100000) { live = false; status('Reconnecting…'); revive(); }
+  }, 40000);
+  addEventListener('pagehide', () => { cmdOut?.send(`bye~${me}`); navigator.sendBeacon?.(`${RELAY}${room}?cache=no`, `bye~${me}`); });
+
+  // laser and pen: the finger on the slide preview (small, or the big turned-sideways pad) is the dot on the slide
+  const pad = $('thumb'), ldot = $('ldot'), big = $('big'), bdot = $('bdot'), padEl = $('pad'), inkSvg = big.querySelector('svg');
+  let sender = null, linkUp = false, aim = null, sendT = 0, tool = 'laser', colour = 'r';
+  const inkQueue = [];                    // finished strokes, undo and clear wait for the link if it is down
+  const inkSend = m => {
+    if (!sender?.send(m)) { inkQueue.push(m); if (inkQueue.length > 40) inkQueue.shift(); return; }
+    [350, 1200].forEach(t => setTimeout(() => sender?.send(m), t));   // the free brokers drop the odd message; copies are ignored
+  };
+  const openLink = () => {
+    if (sender) return;
+    sender = window.laserSend?.(`${room}/laser`, up => {
+      linkUp = up;
+      if (up) inkQueue.splice(0).forEach(m => sender.send(m));
+      if (!localStorage.getItem('beyondoil-laser-used') || !up) $('lhint').textContent = up ? 'Drag on the slide to point · Draw for a big pad' : 'Laser unavailable on this network';
+    }) || null;
+  };
+  const turned = () => padEl.classList.contains('turn');
+  // finger position in 0–1 of the slide; the turned pad is rotated 90° clockwise on the screen
+  function where(e, el) {
+    const r = el.getBoundingClientRect();
+    const u = el === big && turned() ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+    const v = el === big && turned() ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height;
+    return [Math.max(0, Math.min(1, u)), Math.max(0, Math.min(1, v))];
+  }
+  const fmt = p => `${p[0].toFixed(4)},${p[1].toFixed(4)}`;
+  function placeDot(el, dot, p) {
+    const w = el === big && turned() ? el.offsetWidth : el.getBoundingClientRect().width;
+    const h = el === big && turned() ? el.offsetHeight : el.getBoundingClientRect().height;
+    dot.style.transform = `translate(${p[0] * w}px,${p[1] * h}px)`;
+  }
+  // 12 laser updates a second is what the free relay carries without dropping any
+  const pump = () => {
+    if (aim === null) return;
+    sender?.send(aim); sendT = setTimeout(pump, 80);
+  };
+
+  // ink on this phone, per slide, mirrors what the computer shows
+  const inks = new Map();
+  let stroke = null, sentUpTo = 0, inkT = 0, chunk = 0;
+  const pathOf = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(4)} ${(p[1] * .5625).toFixed(4)}`).join('') + (pts.length === 1 ? 'l.0005 0' : '');
+  const INK = { r: '#FF3B30', b: '#0D40A6', g: '#188038', y: '#F9AB00' };
+  function drawInk() {
+    inkSvg.replaceChildren(...(inks.get(slides[n]?.key) || []).map(st => {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      e.setAttribute('d', pathOf(st.pts)); e.setAttribute('stroke', INK[st.c]); st.el = e; return e;
+    }));
+  }
+  const flushInk = () => {
+    if (!stroke) return;
+    const fresh = stroke.pts.slice(Math.max(0, sentUpTo - 1));
+    if (fresh.length > (sentUpTo ? 1 : 0)) { sender?.send(`k:${stroke.id}:${stroke.c}:${fresh.map(fmt).join(';')}:${++chunk}`); sentUpTo = stroke.pts.length; }
+    inkT = setTimeout(flushInk, 70);
+  };
+
+  function down(e, el, dot) {
+    openLink();
+    try { el.setPointerCapture(e.pointerId); } catch {}
+    navigator.vibrate?.(8);
+    localStorage.setItem('beyondoil-laser-used', '1');
+    if (linkUp) $('lhint').textContent = '';
+    const p = where(e, el);
+    if (el === big && tool === 'pen') {
+      stroke = { id: `${me}${Date.now().toString(36)}`, c: colour, pts: [p] }; sentUpTo = 0;
+      if (!inks.has(slides[n]?.key)) inks.set(slides[n]?.key, []);
+      inks.get(slides[n]?.key).push(stroke); drawInk();
+      clearTimeout(inkT); flushInk();
+      return;
+    }
+    aim = fmt(p); placeDot(el, dot, p); dot.classList.add('on');
+    clearTimeout(sendT); pump();
+  }
+  function move(e, el, dot) {
+    if (stroke && el === big) {
+      const p = where(e, el), q = stroke.pts[stroke.pts.length - 1];
+      if (Math.hypot(p[0] - q[0], (p[1] - q[1]) * .5625) < .0015) return;
+      stroke.pts.push(p); stroke.el?.setAttribute('d', pathOf(stroke.pts));
+      return;
+    }
+    if (aim === null) return;
+    const p = where(e, el); aim = fmt(p); placeDot(el, dot, p);
+  }
+  function up(el, dot) {
+    if (stroke && el === big) {
+      clearTimeout(inkT);
+      const msg = `K:${stroke.id}:${stroke.c}:${stroke.pts.map(fmt).join(';')}`;
+      inkSend(msg);
+      stroke = null; return;
+    }
+    if (aim === null) return;
+    aim = null; clearTimeout(sendT); dot.classList.remove('on');
+    sender?.send('off');
+  }
+  [[pad, ldot], [big, bdot]].forEach(([el, dot]) => {
+    el.addEventListener('pointerdown', e => down(e, el, dot));
+    el.addEventListener('pointermove', e => move(e, el, dot));
+    el.addEventListener('pointerup', () => up(el, dot));
+    el.addEventListener('pointercancel', () => up(el, dot));
+  });
+
+  // the big pad
+  function fitPad() {
+    padEl.classList.toggle('turn', innerHeight > innerWidth);
+    const a = $('area'), w = a.clientWidth, h = a.clientHeight;      // layout size, before the turn
+    const k = Math.min(w / 16, h / 9);
+    big.style.width = `${Math.floor(16 * k)}px`; big.style.height = `${Math.floor(9 * k)}px`;
+  }
+  addEventListener('resize', fitPad);
+  function showPad() {
+    const s = slides[n];
+    if (s) big.style.backgroundImage = `url(thumbs/${s.id}.jpg)`;
+    $('pcount').textContent = s ? `${s.no} / 20` : '';
+    $('pprev').disabled = n <= 0; $('pnext').disabled = slides.length && n >= slides.length - 1;
+    drawInk();
+  }
+  const setTool = t => { tool = t; $('mlaser').classList.toggle('on', t === 'laser'); $('mpen').classList.toggle('on', t === 'pen'); padEl.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', t === 'pen' && b.dataset.c === colour)); };
+  $('bigpad').onclick = () => { openLink(); padEl.classList.add('on'); fitPad(); showPad(); };
+  $('pdone').onclick = () => padEl.classList.remove('on');
+  $('mlaser').onclick = () => setTool('laser');
+  $('mpen').onclick = () => setTool('pen');
+  padEl.querySelectorAll('.sw').forEach(b => { b.onclick = () => { colour = b.dataset.c; setTool('pen'); }; });
+  $('undo').onclick = () => { inks.get(slides[n]?.key)?.pop(); drawInk(); inkSend(`z:${me}${Date.now()}`); };
+  $('clear').onclick = () => { inks.delete(slides[n]?.key); drawInk(); inkSend(`c:${me}${Date.now()}`); };
+  $('pprev').onclick = () => $('prev').click();
+  $('pnext').onclick = () => $('next').click();
+
+  // keep the screen awake while presenting
+  let lock;
+  const stayAwake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { stayAwake(); revive(); } });
+  stayAwake();
+
+  // titles and notes come from the deck itself, so this page never goes out of date
+  fetch('index.html').then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    slides = [...doc.querySelectorAll('section.slide')].flatMap(s => Array.from({ length: +(s.dataset.steps || 0) + 1 }, (_, k) => ({
+      id: `${s.id}-${k}`, key: s.id, no: s.dataset.n,
+      title: s.dataset.title,
+      notes: (s.querySelector('aside')?.textContent || '').trim()
+    })));
+    show(); connect();
+  }).catch(() => status('Could not load the talk', 'bad'));
+
+  // Apple Watch setup
+  const url = m => `${RELAY}${room}/publish?message=${m}&cache=no`;
+  $('unext').textContent = url('next'); $('uprev').textContent = url('prev');
+  if (localStorage.getItem('beyondoil-laser-used')) $('lhint').textContent = '';
+  openLink();
+  $('watch').onclick = () => $('sheet').classList.add('on');
+  $('close').onclick = () => $('sheet').classList.remove('on');
+  const copy = (btn, text) => { btn.onclick = async () => { try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select to copy'; } }; };
+  copy($('cnext'), url('next')); copy($('cprev'), url('prev'));
+})();
+</script>
+</body>
+</html>

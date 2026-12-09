@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Oil</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/viewer.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+<canvas id="world" aria-hidden="true"></canvas>
+<img id="still" alt="">
+
+<!-- 1 -->
+<section class="slide" id="s1" data-n="1" data-sec="0" data-title="Beyond Oil" data-ui="dark">
+  <div class="photo" style="left:0;top:0;width:800px;height:900px"><img src="assets/img/ruwais.jpg" alt="Distillation columns and pipework at the Ruwais refinery, Abu Dhabi" style="object-position:72% 50%"></div>
+  <div class="photo" style="left:800px;top:0;width:800px;height:900px"><img src="assets/img/masdar-campus.jpg" alt="Campus buildings and Central Park, Masdar City, Abu Dhabi" style="object-position:50% 100%"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,27,29,.62) 0,rgba(23,27,29,.28) 44%,rgba(23,27,29,0) 60%,rgba(23,27,29,.78) 86%,rgba(23,27,29,.9) 100%)"></div>
+  <h1 data-build="wipe">Beyond Oil</h1>
+  <p class="abs lede" style="left:860px;top:318px;width:640px;font-size:40px;line-height:1.22;color:#fff">Sustainability, national identity and the future of the UAE</p>
+  <p class="abs" style="left:84px;top:758px;color:#fff;font-size:21px;line-height:1.5">Sviatoslav Gladyshev and Zsófia Szegedi<br>Anthropology and the Arab World, ACS-UH 1010X-001, Professor Marwa Koheji</p>
+  <p class="credit" style="right:80px;top:764px;text-align:right;color:#E9E1D1">Ruwais refinery, 2020. Photo: Rickmaj, CC BY-SA 4.0<br>Masdar City, 2024. Photo: NNegm, CC BY-SA 4.0</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" data-n="2" data-sec="0" data-steps="2" data-title="One country, two futures?" data-ui="light light dark" data-strip>
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="abs inv" style="left:0;top:0;width:800px;height:900px;background:#171B1D"></div>
+  <div class="photo" style="left:0;top:0;width:800px;height:236px"><img src="assets/img/ruwais2.jpg" alt="Ruwais refinery at dusk" style="object-position:50% 62%"></div>
+  <div class="photo" style="left:800px;top:0;width:800px;height:236px"><img src="assets/img/shams.jpg" alt="Parabolic trough collectors at Shams 1" style="object-position:50% 60%"></div>
+  <div class="abs inv" style="left:80px;top:268px;width:660px">
+    <h2 style="font-size:60px">One country,</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px">
+      <div><div class="num" style="font-size:88px">2.9m</div><p style="font-size:22px;margin-top:10px">barrels of crude oil produced per day, 2024</p><cite>(IMF, 2025, p. 27)</cite></div>
+      <div><div class="num" style="font-size:88px">53%</div><p style="font-size:22px;margin-top:10px">of government revenue from hydrocarbons, 2024</p><cite>(our calculation from IMF, 2025, p. 29)</cite></div>
+    </div>
+  </div>
+  <div class="abs" style="left:860px;top:268px;width:660px">
+    <h2 style="font-size:60px">two futures?</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px">
+      <div><div class="num" style="font-size:88px">2050</div><p style="font-size:22px;margin-top:10px">net-zero target, announced at Expo 2020 in October 2021</p><cite>(Kamola-Cieślik et al., 2026, p. 24)</cite></div>
+      <div><div class="num" style="font-size:88px">25%</div><p style="font-size:22px;margin-top:10px">of electricity from the Barakah nuclear plant, 2025</p><cite>(Abu Dhabi Media Office, 2025)</cite></div>
+    </div>
+  </div>
+  <div class="abs inv" data-on="0-0" style="left:80px;top:628px;width:650px"><p>Petroleum exports continue, and hydrocarbon wealth has funded decades of national development.</p><cite>(Koch, 2022, p. 1; Ouis, 2002, p. 334)</cite></div>
+  <div class="abs" data-on="0-0" style="left:860px;top:628px;width:650px"><p>The state invests in solar and nuclear power, hosts climate summits and plans a diversified economy.</p><cite>(Kamola-Cieślik et al., 2026, pp. 19, 21)</cite></div>
+  <div class="abs" data-panel data-on="1" style="left:0;top:600px;width:1600px;height:300px;background:#EADFCB;padding:20px 80px;--mtrack:#CDBB9C;--mfill:#171B1D">
+    <h3 style="margin-bottom:4px">“Oil dependence” depends on what is measured (2024)</h3>
+    <div style="display:grid;grid-template-columns:860px 1fr;gap:60px">
+      <div>
+        <div class="measure"><span>Share of GDP</span><i><b style="width:22%"></b></i><span class="v">≈ 22%</span></div>
+        <div class="measure"><span>Share of goods exports</span><i><b style="width:26%"></b></i><span class="v">26%</span></div>
+        <div class="measure"><span>Share of state revenue</span><i><b style="width:53%"></b></i><span class="v">53%</span></div>
+      </div>
+      <div><p style="font-size:21px">No annual figure captures the fourth measure: capital already accumulated from past oil sales.</p><cite style="font-size:15px">Our calculations from IMF (2025, pp. 27, 29). Exports include re-exports; without them the share is 46%.</cite></div>
+    </div>
+  </div>
+  <div class="abs inv" data-panel data-on="2" style="inset:0;background:#171B1D;z-index:4">
+    <p class="lede" style="position:absolute;left:80px;top:196px;color:#D9C8AD">Our research question</p>
+    <h2 style="position:absolute;left:80px;top:262px;width:1400px;font-size:78px;line-height:1.12">How does the UAE use sustainability initiatives to construct a national identity beyond oil while remaining economically dependent on petroleum?</h2>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" data-n="3" data-sec="0" data-steps="2" data-title="What does Net Zero 2050 actually mean?">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head" style="width:1300px"><h2>What does Net Zero 2050 actually mean?</h2></div>
+  <div class="abs" style="left:80px;top:190px;width:440px">
+    <p>The strategy aims for net-zero greenhouse gas emissions by 2050, through more than 25 programmes in six sectors: power, industry, transport, buildings, waste and agriculture.</p>
+    <cite>(UAE Government, 2026a)</cite>
+    <div class="rows" style="margin-top:26px">
+      <p><strong>It does not mean</strong> zero petroleum production.</p>
+      <p><strong>It does not mean</strong> zero petroleum exports.</p>
+    </div>
+  </div>
+  <svg class="abs" data-wipe style="left:560px;top:180px" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Diagram. Emissions from extraction, processing and domestic fuel use count in the UAE inventory. Emissions from burning exported petroleum count in the inventory of the country that burns it.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#171B1D"/></marker></defs>
+    <rect x="1" y="52" width="440" height="330" fill="#E4D6BD"/>
+    <rect x="640" y="52" width="319" height="330" fill="#D5DEDE"/>
+    <text x="0" y="34" font-size="23" font-weight="640">Inside the UAE</text><text x="640" y="34" font-size="23" font-weight="640">In the importing country</text>
+    <rect x="24" y="268" width="168" height="84" fill="#171B1D"/><text x="108" y="303" font-size="20" text-anchor="middle" style="fill:#F5F1E8">Extraction and</text><text x="108" y="329" font-size="20" text-anchor="middle" style="fill:#F5F1E8">processing</text>
+    <rect x="252" y="268" width="168" height="84" fill="#A68A64"/><text x="336" y="303" font-size="20" text-anchor="middle">Fuel burned</text><text x="336" y="329" font-size="20" text-anchor="middle">at home</text>
+    <path d="M192 310H246" stroke="#171B1D" stroke-width="3" marker-end="url(#ar)"/>
+    <g fill="none" stroke="#5B5648" stroke-width="4" stroke-dasharray="10 8"><path class="flow" d="M108 262V158"/><path class="flow" d="M336 262V158"/></g>
+    <text x="220" y="104" font-size="21" text-anchor="middle" font-weight="640">Counted in the UAE inventory</text><text x="220" y="133" font-size="20" text-anchor="middle">and covered by the 2050 target</text>
+    <g data-on="1">
+      <path class="flow" d="M108 356V432H724" fill="none" stroke="#171B1D" stroke-width="5" stroke-dasharray="26 10"/><path d="M716 432H800V360" fill="none" stroke="#171B1D" stroke-width="5" marker-end="url(#ar)"/>
+      <text x="444" y="466" font-size="21" text-anchor="middle" font-weight="640">Exported petroleum</text>
+      <rect x="700" y="268" width="200" height="84" fill="#3C6575"/><text x="800" y="303" font-size="20" text-anchor="middle" style="fill:#fff">Same barrel,</text><text x="800" y="329" font-size="20" text-anchor="middle" style="fill:#fff">burned abroad</text>
+      <path class="flow" d="M800 262V158" fill="none" stroke="#5B5648" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="800" y="104" font-size="21" text-anchor="middle" font-weight="640">Counted in that</text><text x="800" y="133" font-size="21" text-anchor="middle" font-weight="640">country’s inventory</text>
+    </g>
+  </svg>
+  <p class="cite abs" style="left:560px;top:664px;width:960px">National inventories cover emissions “taking place within national territory and offshore areas over which the country has jurisdiction” (IPCC, 2006, p. 8.4). Schematic, not to scale.</p>
+  <p class="abs lede" data-on="2" style="left:80px;top:736px;width:1480px;font-size:33px;line-height:1.2">Can a country become environmentally sustainable while remaining a major petroleum exporter?</p>
+  <p class="abs" data-on="2" style="left:80px;top:790px;width:1440px;font-size:22px">Environmental policy, economic transformation and national identity are connected, but they are three different things.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" data-n="4" data-sec="0" data-steps="1" data-shot="overview" data-title="Our anthropological approach">
+  <div class="head"><h2>Our anthropological approach</h2></div>
+  <div data-on="0-0" class="abs" style="inset:0"><div class="solid" style="background:rgba(239,232,218,.93)"></div>
+    <div class="head"><h2>Our anthropological approach</h2></div>
+    <p class="abs lede" style="left:80px;top:168px;width:1240px">We ask what sustainability projects mean culturally, politically and socially, as well as what they emit.</p>
+    <div class="abs rows" style="left:80px;top:312px;width:680px">
+      <h3 style="font-size:30px">Gökçe Günel</h3>
+      <p>Ethnography of Masdar City with engineers, consultants, faculty and students, in Abu Dhabi from September 2010 to June 2011<span class="cite">(Günel, 2019, p. 9)</span></p>
+      <p>How people build technology and infrastructure for a future with less oil<span class="cite">(Günel, 2019, pp. 7–9, 14)</span></p>
+    </div>
+    <div class="abs rows" style="left:840px;top:312px;width:680px">
+      <h3 style="font-size:30px">Natalie Koch</h3>
+      <p>UAE greening initiatives since 2014, with event ethnography at Abu Dhabi Sustainability Week in 2019, 2020 and 2022<span class="cite">(Koch, 2022, p. 2)</span></p>
+      <p>Sustainability spectacle, green nationalism and the greening of oil money<span class="cite">(Koch, 2022, 2023, 2025)</span></p>
+    </div>
+    <p class="abs" style="left:80px;top:716px;width:1440px"><strong>Our evidence is secondary.</strong> We analyse published ethnography, academic literature, government documents and economic data. We did not conduct fieldwork or interviews.</p>
+  </div>
+  <div class="note" data-on="1" data-at="44,3,0" style="left:150px;top:210px;width:420px"><h3>Heritage</h3><p>Adaptation to scarcity, told as national history</p></div>
+  <div class="note" data-on="1" data-at="134,7,-2" style="left:740px;top:210px;width:400px"><h3>Infrastructure and visibility</h3><p>A future beyond oil made tangible</p></div>
+  <div class="note" data-on="1" data-at="196,-2.3,13.4" data-from="top" style="left:1010px;top:716px;width:510px"><h3>Economic continuity</h3><p>One pipeline runs under every scene in this model. It stands for petroleum wealth.</p></div>
+  <p class="model" data-on="1" style="right:auto;left:0;padding:9px 14px 5px 80px">Illustrative model, not to scale and not a map</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" data-n="5" data-sec="1" data-steps="1" data-shot="oasis" data-title="Sustainability before oil: a history of adaptation">
+  <div class="side" style="width:740px"></div>
+  <div class="head" style="width:640px;top:54px"><h2 style="font-size:60px">Sustainability before oil: a history of adaptation</h2></div>
+  <div class="abs rows" style="left:80px;top:222px;width:610px">
+    <p><strong>Several ways of life.</strong> People lived as pastoralists, farmers, fishers and pearl divers in an extremely hot, dry climate.<span class="cite">(Ouis, 2002, p. 335)</span></p>
+    <p><strong>Scarce water.</strong> Cultivation was possible only near oases and in the mountains.<span class="cite">(Ouis, 2002, p. 337)</span></p>
+    <p><strong>Shared knowledge.</strong> Aflaj carried groundwater through tunnels that reduced evaporation. Communities passed on how to maintain them.<span class="cite">(Department of Culture and Tourism – Abu Dhabi, n.d.)</span></p>
+  </div>
+  <div class="photo" style="left:740px;top:0;width:560px;height:400px"><img src="assets/img/falaj.jpg" alt="A falaj channel running between date palms in Al Ain Oasis"></div>
+  <div class="photo" style="left:1304px;top:0;width:296px;height:400px"><img src="assets/img/gemini.jpg" alt="The Gulf and the Trucial Coast photographed from orbit in 1966" style="object-position:50% 30%"></div>
+  <p class="cap" style="left:740px;top:400px;width:860px;height:38px;padding:8px 0 0 20px;background:var(--paper);font-size:15px;white-space:nowrap">Al Ain Oasis, 2016: Flounder Lee, CC BY-SA 4.0. The Gulf, Gemini XII, 1966: NASA. Below: our model</p>
+  <div class="abs inv" data-panel data-on="1" style="left:740px;top:438px;width:860px;height:402px;background:#171B1D;padding:40px 80px 0 46px">
+    <p class="lede" style="font-size:36px">This history does not make Emiratis innate environmentalists. It is a resource that later national narratives can draw on.</p><cite>Our interpretation</cite>
+    <p style="margin-top:22px;font-size:24px">Ouis sees “the premodern past reconstructed in terms of modern conservationist ideas.”</p><cite>(Ouis, 2002, p. 343)</cite>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" data-n="6" data-sec="1" data-steps="2" data-shot="greening" data-title="Sheikh Zayed and the construction of environmental heritage">
+  <div class="side" style="width:960px"></div><div class="band" style="height:224px"></div>
+  <div class="head" style="width:1200px"><h2>Sheikh Zayed and the construction of environmental heritage</h2></div>
+  <div class="photo" style="left:80px;top:236px;width:270px;height:366px"><img src="assets/img/zayed.jpg" alt="Sheikh Zayed bin Sultan Al Nahyan in Abu Dhabi, 1998" style="object-position:40% 20%"></div>
+  <p class="cap" style="left:80px;top:608px;width:290px;font-size:15px">Abu Dhabi, 1998. Photo: R. D. Ward, US Department of Defense</p>
+  <div class="abs" style="left:390px;top:228px;width:520px">
+    <blockquote>“We cherish our environment because it is an integral part of our country, our history and our heritage.”</blockquote>
+    <cite>Sheikh Zayed, first national Environment Day, 1998 (as cited in Ouis, 2002, p. 343)</cite>
+    <p style="margin-top:20px;font-size:24px">“Rolling back the desert” became a symbol of national pride. The state claimed over 100 million trees planted.</p><cite>(Ouis, 2002, p. 337, who advises caution with official figures)</cite>
+  </div>
+  <div class="abs inv" data-panel data-on="1" style="left:960px;top:224px;width:640px;height:448px;background:#171B1D;padding:26px 80px 0 40px">
+    <h3>Greener does not mean more sustainable</h3>
+    <p style="font-size:23px;margin-top:6px">Greening projects took 80% of water consumption, partly from energy-intensive desalination.</p><cite>(Ouis, 2002, p. 337)</cite>
+    <h3 style="margin-top:24px">The legacy is still in use</h3>
+    <p style="font-size:23px;margin-top:6px">Invoking it lets speakers “flag their nationalist credentials,” especially when proposing a new direction.</p><cite>(Koch, 2022, p. 3; see also Koch, 2025, abstract)</cite>
+  </div>
+  <p class="abs lede" data-on="0-1" style="left:80px;top:744px;width:860px;font-size:27px;white-space:nowrap">National heritage → Contemporary development → Future generations</p>
+  <div class="abs" data-panel data-on="2" style="left:0;top:672px;width:1600px;height:168px;background:#D9C8AD;padding:18px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px">
+    <div><h3>A Masdar marketing representative</h3><p style="font-size:22px">Projects like Masdar preserve Sheikh Zayed’s legacy and follow his commitment to a green environment.</p><cite style="margin-top:3px;color:#4F4A3F">(paraphrased in Günel, 2019, p. 14)</cite></div>
+    <div><h3>A Masdar Institute faculty member</h3><p style="font-size:22px">“It’s as if when you mention the Sheikh Zayed legacy, you automatically become green.”</p><cite style="margin-top:3px;color:#4F4A3F">(quoted in Günel, 2019, p. 15)</cite></div>
+  </div>
+  <p class="model" data-on="0-0">Illustrative model</p>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" data-n="7" data-sec="1" data-steps="2" data-shot="coast" data-title="From environmental scarcity to national security">
+  <div class="side" style="width:620px"></div><div class="band" style="height:356px"></div>
+  <div class="head" style="width:1440px"><h2>From environmental scarcity to national security</h2></div>
+  <div class="abs" style="left:80px;top:176px;width:490px">
+    <h3>Water Security Strategy 2036</h3>
+    <div class="rows" style="margin-top:12px">
+      <p><span class="num" style="font-size:62px;display:block;margin-bottom:6px">−21%</span>total demand for water resources</p>
+      <p><span class="num" style="font-size:62px;display:block;margin-bottom:6px">95%</span>reuse of treated water</p>
+      <p><span class="num" style="font-size:62px;display:block;margin-bottom:6px">2 days</span>national storage capacity</p>
+    </div>
+    <cite style="margin-top:0">Official targets, not outcomes (UAE Government, 2026b)</cite>
+  </div>
+  <div class="note" data-on="0-1" data-at="89.2,2.3,-3" style="left:680px;top:176px;width:380px"><h3>Desalination</h3><p>Secures supply, but takes “huge amounts of energy” and leaves brine</p><cite>(Ouis, 2002, p. 337; Jones et al., 2019)</cite></div>
+  <div class="note" data-on="0-1" data-at="106.5,.8,-4" style="left:1130px;top:176px;width:390px"><h3>Food security</h3><p>The 2051 strategy pursues sustainable food production with modern technology</p><cite>(UAE Government, n.d.)</cite></div>
+  <p class="abs" data-on="1-1" style="left:80px;top:722px;width:1520px;height:118px;padding:22px 80px 0 0;background:var(--paper);font-size:28px"><strong>Our reading:</strong> sustainability here also means securing prosperity and quality of life where resources are scarce.</p>
+  <div class="abs inv" data-panel data-on="2" style="left:620px;top:160px;width:980px;height:680px;background:#171B1D;padding:50px 80px 30px 54px">
+    <h3 style="font-size:29px">UN Water Conference, Abu Dhabi, 8–10 December 2026</h3>
+    <p style="margin-top:8px">Co-hosted by the UAE and Senegal. The UAE’s opening remarks traced its relationship with water</p>
+    <blockquote style="font-size:46px;line-height:1.22;margin-top:26px;font-weight:300">“from the <span class="mark-past">ingenuity of its ancestors who developed falaj systems</span> to the <span class="mark-next">technologies and partnerships shaping its water future</span>.”</blockquote>
+    <cite>Official summary of the remarks (2026 UN Water Conference UAE, 2026)</cite>
+    <p style="margin-top:28px">The remarks also paid tribute to Sheikh Zayed’s legacy. Scarcity, founder and technology form one national story.</p><cite>Second sentence is our interpretation.</cite>
+  </div>
+  <p class="model" data-on="0-0">Illustrative model</p>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" data-n="8" data-sec="2" data-steps="2" data-shot="masdar masdarIn masdarEdge" data-title="Masdar City: building a future beyond oil">
+  <div class="band" style="height:372px"></div>
+  <div class="head" style="width:1440px"><h2>Masdar City: building a future beyond oil</h2></div>
+  <div class="abs" data-on="0-0" style="left:80px;top:172px;width:1440px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px">
+    <p><strong>The ambition, 2006.</strong> A “zero-carbon” city, planned by Foster + Partners to run entirely on renewable energy<span class="cite">(Günel, 2019, pp. 1–2, 8)</span></p>
+    <p><strong>The scale.</strong> 50,000 residents, 40,000 commuters and 1,500 businesses, at a cost of $22 billion<span class="cite">(Günel, 2019, pp. 2, 8)</span></p>
+    <p><strong>The purpose.</strong> Keep Abu Dhabi significant in energy after its oil runs dry or loses value<span class="cite">(Günel, 2019, p. 2)</span></p>
+  </div>
+  <div class="photo" data-on="1-1" style="left:80px;top:172px;width:230px;height:172px"><img src="assets/img/prt.jpg" alt="A driverless pod car at its glazed station in Masdar City"></div>
+  <p class="cap" data-on="1-1" style="left:80px;top:346px;font-size:14px">Pod car, 2012: Jan Seifert, CC BY 2.0</p>
+  <div class="note" data-on="1-1" data-pod data-at="125.2,1,7.2" style="left:340px;top:168px;width:330px"><h3>Driverless pod cars</h3><p>Ten pilot vehicles with one destination: the parking lot</p><cite>(Günel, 2019, p. 33)</cite></div>
+  <div class="note" data-on="1-1" data-at="132.6,6.6,-7" style="left:730px;top:168px;width:340px"><h3>Research</h3><p>Masdar Institute, an energy research centre set up with MIT</p><cite>(Günel, 2019, p. 2)</cite></div>
+  <div class="note" data-on="1-1" data-at="137.6,4,1.7" style="left:1130px;top:168px;width:390px"><h3>Architecture</h3><p>Architects borrowed from old Arab cities such as Shibam in Yemen</p><cite>(Günel, 2019, p. 21)</cite></div>
+  <div class="abs" data-on="2" style="left:80px;top:172px;width:1130px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px">
+    <p style="font-size:24px"><strong>Late 2010.</strong> The master plan and its transport network are cancelled.<span class="cite">(Günel, 2019, p. 9)</span></p>
+    <p style="font-size:24px"><strong>A new label.</strong> The “zero-carbon eco-city” becomes “a city of possibilities.”<span class="cite">(Günel, 2019, p. 9)</span></p>
+    <p style="font-size:24px"><strong>End of 2023.</strong> About 15,000 people live or work there; 5,000 are residents.<span class="cite">(Kamola-Cieślik et al., 2026, p. 22)</span></p>
+  </div>
+  <div class="photo" data-on="2" style="left:1250px;top:120px;width:270px;height:202px"><img src="assets/img/masdar-2012.jpg" alt="Masdar City construction site in January 2012"></div>
+  <p class="cap" data-on="2" style="left:1250px;top:326px;width:290px;font-size:14px">January 2012: Jan Seifert, CC BY 2.0</p>
+  <p class="model" data-on="0-1">Illustrative model, not a survey of the site</p>
+  <p class="model" data-on="2" style="font-size:20px;padding-top:14px">In our model, outlines mark planned blocks not built as first designed</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" data-n="9" data-sec="2" data-steps="3" data-shot="masdarFar" data-title="Inside the ethnography of Masdar City">
+  <div class="band" style="height:582px"></div><div class="solid" data-on="3"></div>
+  <div class="head" style="width:1440px"><h2>Inside the ethnography of Masdar City</h2></div>
+  <div class="enc" data-on="0-0">
+    <div><blockquote>“I live in a spaceship in the middle of the desert.”</blockquote><cite>Laura’s blog, September 2010 (Günel, 2019, p. 22)</cite></div>
+    <dl><dt>Who</dt><dd>Laura, an American student in her twenties, among the first residents</dd><dt>Doing</dt><dd>Learning to live with a stove, lights, taps and cooling she could not work</dd><dt>Hopes</dt><dd>To take renewable technology to Ghana as a humanitarian tool</dd><dt>Reveals</dt><dd>Half-working things can still make a future feel possible <span class="cite" style="margin-top:2px">(Günel, 2019, pp. 21–24)</span></dd></dl>
+  </div>
+  <div class="enc" data-on="1-1">
+    <div><blockquote>“But of course, these are only long-term goals,” he continued, “and this is not how or why we started Masdar.”</blockquote><cite>Sam, in his office (Günel, 2019, p. 12)</cite></div>
+    <dl><dt>Who</dt><dd>Sam, a Lebanese executive who proposed the eco-city and ran Masdar Carbon</dd><dt>Doing</dt><dd>Explaining why hundreds of SUVs sat in the eco-city’s car parks</dd><dt>Worries</dt><dd>That humanity must rethink consumerism, and that water could one day cost $500 a bottle</dd><dt>Reveals</dt><dd>The project worked with the status quo, even for someone who doubted it <span class="cite" style="margin-top:2px">(Günel, 2019, pp. 11–13)</span></dd></dl>
+  </div>
+  <div class="enc" data-on="2-2">
+    <div><blockquote>Almost all said they cared about the environment. They would “never” use public transportation.</blockquote><cite>Findings of Elif’s survey, summarised from Günel (2019, p. 13)</cite></div>
+    <dl><dt>Who</dt><dd>Elif, a Turkish master’s student at Masdar Institute</dd><dt>Doing</dt><dd>Surveying one hundred people, mostly from Masdar, for a term project</dd><dt>Finds</dt><dd>Public transport was looked down on as travel for low-wage migrant workers</dd><dt>Reveals</dt><dd>Caring in the abstract did not unsettle everyday class hierarchy <span class="cite" style="margin-top:2px">(Günel, 2019, p. 13)</span></dd></dl>
+  </div>
+  <div class="abs" data-on="3" style="left:80px;top:196px;width:1400px">
+    <h2 style="font-size:55px;line-height:1.2;width:1440px;text-wrap:wrap">A post-oil future is not simply announced by a government.<br>People imagine it, argue over it and build it at work.</h2>
+    <p style="margin-top:34px;width:1180px;font-size:28px">Günel describes “the believers, the utopians, the cynics who contributed to this project,” who “all acted upon this future in unique ways.”</p><cite>(Günel, 2019, p. 10)</cite>
+    <p style="margin-top:26px;width:1180px">They included engineers, students, consultants, MIT faculty, investors and government. Labourers were largely kept outside the finished city’s confines.</p><cite>(Günel, 2019, pp. 10, 32)</cite>
+  </div>
+  <p class="model" data-on="0-2">Illustrative model</p>
+  <p class="cite abs" data-on="0-2" style="left:80px;top:512px;width:500px;margin:0;font-size:15px">Names are Günel’s pseudonyms (2019, p. 29). “Reveals” rows combine her analysis with our wording.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" data-n="10" data-sec="2" data-steps="1" data-shot="energy energyUp" data-title="Diversifying the energy landscape">
+  <div class="band" style="height:388px"></div>
+  <div class="head"><h2>Diversifying the energy landscape</h2></div>
+  <div class="note" data-at="162,1.6,-5" style="left:80px;top:172px;width:400px"><h3>Shams 1: renewable</h3><p>100 MW of concentrated solar power, opened March 2013. Masdar held 60% at launch.</p><cite>(Kamola-Cieślik et al., 2026, p. 23)</cite></div>
+  <div class="note" data-at="189.9,6,-4" style="left:1060px;top:172px;width:460px"><h3>Barakah: low-carbon, not renewable</h3><p>Four reactors, 40 TWh in a year and 25% of UAE electricity. Nuclear power relies on mined fuel.</p><cite>(Abu Dhabi Media Office, 2025)</cite></div>
+  <div class="photo" data-on="0-0" style="left:530px;top:172px;width:226px;height:170px"><img src="assets/img/shams.jpg" alt="Parabolic trough at Shams 1"></div>
+  <div class="photo" data-on="0-0" style="left:780px;top:172px;width:226px;height:170px"><img src="assets/img/barakah.jpg" alt="Barakah reactor domes under construction in 2017"></div>
+  <p class="cap" data-on="0-0" style="left:530px;top:346px;width:500px;font-size:13.5px">Shams 1, 2012: Masdar Official, CC BY-SA 2.0. Barakah under construction, 2017: Wikiemirati, CC BY-SA 4.0</p>
+  <div class="abs" data-panel data-on="1" style="left:0;top:560px;width:1600px;height:280px;background:#F5F1E8;padding:20px 80px;display:grid;grid-template-columns:880px 1fr;gap:60px">
+    <div><h3>Sources of UAE electricity</h3>
+    <svg width="880" height="172" viewBox="0 0 880 172" role="img" aria-label="Electricity mix. 2008: natural gas 99 percent, other 1 percent. 2023: natural gas 72 percent, nuclear 20 percent, solar 8 percent.">
+      <text x="0" y="48" font-size="21">2008</text><rect data-grow x="70" y="22" width="794" height="40" fill="#171B1D"/><rect data-grow x="866" y="22" width="8" height="40" fill="#B9AB91"/><text x="84" y="49" font-size="20" style="fill:#F5F1E8">Natural gas 99%</text>
+      <text x="0" y="112" font-size="21">2023</text><rect data-grow x="70" y="86" width="577" height="40" fill="#171B1D"/><rect data-grow x="649" y="86" width="158" height="40" fill="#3C6575"/><rect data-grow x="809" y="86" width="64" height="40" fill="#D3A254"/>
+      <text x="84" y="113" font-size="20" style="fill:#F5F1E8">Natural gas 72%</text><text x="661" y="113" font-size="20" style="fill:#fff">Nuclear 20%</text><text x="873" y="152" font-size="20" text-anchor="end">Solar 8%</text><text x="874" y="14" font-size="16" text-anchor="end">Other 1%</text>
+    </svg><cite style="margin-top:0">(Kamola-Cieślik et al., 2026, pp. 24–25). Barakah’s fourth unit started in 2024.</cite></div>
+    <div><p><strong>The domestic change is real.</strong> It does not require ending petroleum exports.</p><p style="margin-top:12px;font-size:22px">The same transition “frees up gas resources for future export.”</p><cite>(Kamola-Cieślik et al., 2026, p. 24)</cite></div>
+  </div>
+  <p class="model" data-on="0-0">Illustrative model. The real sites are far apart.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" data-n="11" data-sec="2" data-steps="2" data-title="Sustainability as spectacle" data-ui="dark">
+  <div class="photo" style="inset:0;background:#171B1D"><img src="assets/img/koch-forum.jpg" alt="Audience facing a stage screen flanked by two large UAE flags at the Abu Dhabi Sustainable Finance Forum, January 2020" style="object-position:50% 40%"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,27,29,.82) 0,rgba(23,27,29,.1) 34%,rgba(23,27,29,.1) 44%,rgba(23,27,29,.94) 74%)"></div>
+  <div class="abs inv" style="inset:0">
+    <div class="head"><h2>Sustainability as spectacle</h2></div>
+    <div class="abs" data-on="0-0" style="left:80px;top:640px;width:1440px;display:grid;grid-template-columns:1fr 1fr;gap:70px">
+      <div><p class="lede" style="font-size:30px">Architecture, exhibitions and events make environmental progress highly visible, and tell a positive story about a “modern” national self.</p><cite>(after Koch, 2023, abstract)</cite></div>
+      <div><h3>What Koch saw, January 2020</h3><p style="font-size:23px;margin-top:6px">At a finance forum during Abu Dhabi Sustainability Week, new green principles were launched with their sponsors “flanked by two large Emirati flags.”</p><cite>(Koch, 2022, p. 5)</cite></div>
+    </div>
+    <p class="credit" data-on="0-0" style="right:80px;top:84px;text-align:right">Sustainable Finance Forum, 2020<br>Photo: N. Koch (2022, p. 6), CC BY 4.0</p>
+  </div>
+  <div class="abs inv" data-panel data-on="1" style="inset:0;background:#171B1D">
+    <div class="head"><h2>Sustainability as spectacle</h2></div>
+    <div class="photo" style="left:80px;top:176px;width:890px;height:356px"><img src="assets/img/adsw.jpg" alt="Rows of Emirati officials in national dress and a packed auditorium at the opening of Abu Dhabi Sustainability Week 2023" style="object-position:50% 62%"></div>
+    <p class="cap" style="left:80px;top:540px;width:890px">Opening ceremony, Abu Dhabi Sustainability Week, January 2023. Photo: Press Service of the President of Azerbaijan, CC BY 4.0</p>
+    <div class="photo" style="left:994px;top:176px;width:526px;height:356px"><img src="assets/img/wasl-crowd.jpg" alt="Visitors beneath the Al Wasl dome at Expo 2020 Dubai"></div>
+    <p class="cap" style="left:994px;top:540px;width:526px">Al Wasl Plaza, Expo 2020 Dubai. Photo: D. S. Hurd, CC BY 2.0</p>
+    <div class="abs" style="left:80px;top:598px;width:690px"><h3>What it communicates</h3><p style="margin-top:6px;font-size:23px">“Emirati progressive, visionary, climate-aware modernity”: a nation that is modern, innovative, responsible and facing the future.</p><cite>(Koch, 2022, p. 5)</cite></div>
+    <div class="abs" style="left:830px;top:598px;width:690px"><h3>What it does</h3><p style="margin-top:6px;font-size:23px">Spectacle can accompany real solar, nuclear and finance projects. It can also sustain them: “marketing also works as a promise.”</p><cite>Bettina, consultant (Günel, 2019, pp. 25–26)</cite></div>
+    <p class="abs lede" data-on="2" style="left:80px;top:784px;width:1440px;font-size:28px">Koch moves past dismissing these projects as “mere PR and ‘greenwashing’.” <span class="cite" style="display:inline">(Koch, 2023, abstract)</span></p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" data-n="12" data-sec="2" data-steps="2" data-title="COP28: performing sustainability on a global stage" data-ui="dark">
+  <div class="photo" style="inset:0;background:#171B1D"><img src="assets/img/wasl-dome.jpg" alt="The Al Wasl dome at Expo City Dubai, seen from below"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(23,27,29,.95) 0,rgba(23,27,29,.9) 48%,rgba(23,27,29,.3) 76%),linear-gradient(0deg,rgba(23,27,29,.85),transparent 18%)"></div>
+  <div class="abs inv" style="inset:0">
+    <div class="head" style="width:900px"><h2>COP28: performing sustainability on a global stage</h2></div>
+    <div class="abs rows" style="left:80px;top:234px;width:760px">
+      <p><strong>Host and leader.</strong> Expo City Dubai, from 30 November 2023. The Expo site where net zero was announced became the summit venue.<span class="cite">(UN News, 2023; Kamola-Cieślik et al., 2026, p. 24)</span></p>
+      <p><strong>The outcome.</strong> The text calls for “transitioning away from fossil fuels in energy systems, in a just, orderly and equitable manner.” It does not say “phase out.”<span class="cite">(as quoted in Harris, 2024, p. 2; UN News, 2023)</span></p>
+      <p data-on="1"><strong>Two audiences.</strong> Green nationalism builds symbolic capital “domestically and internationally.” At home, 2023 was also the Year of Sustainability, drawing on Sheikh Zayed’s legacy.<span class="cite">(Koch, 2025, abstract; UAE Ministry of Foreign Affairs, 2023)</span></p>
+    </div>
+    <div class="abs" data-panel data-on="1" style="left:1010px;top:190px;width:510px;background:#171B1D">
+      <div class="photo" style="position:relative;width:510px;height:300px"><img src="assets/img/jaber.jpg" alt="Sultan Al Jaber at the European Commission, November 2023" style="object-position:88% 30%"></div>
+      <div style="padding:16px 22px 20px"><h3>Sultan Al Jaber</h3><p style="font-size:22px">COP28 President, chief executive of ADNOC and chairman of Masdar, all at once</p><cite>(Kamola-Cieślik et al., 2026, p. 24)</cite><p class="cite" style="font-size:14px">Right, with EU Commissioner Hoekstra, 2023. Photo: C. Centonze, European Commission, CC BY 4.0</p></div>
+    </div>
+    <p class="credit" data-on="0-0" style="right:80px;top:800px;text-align:right">Al Wasl dome, 2021. Photo: Ahmad Dalain, CC BY-SA 4.0</p>
+  </div>
+  <div class="abs inv" data-panel data-on="2" style="inset:0;background:#171B1D"><h2 class="abs" style="left:80px;top:250px;width:1440px;font-size:76px;line-height:1.12">How does hosting a global climate conference contribute to redefining the identity of a petroleum-producing country?</h2></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" data-n="13" data-sec="2" data-steps="2" data-title="Green nationalism: connecting the past and the future" data-ui="dark">
+  <div class="solid inv" style="background:#171B1D"></div>
+  <div class="abs inv" style="inset:0">
+    <div class="head" style="width:1440px"><h2 style="font-size:60px;white-space:nowrap">Green nationalism: connecting the past and the future</h2></div>
+    <div data-on="0-1" class="abs" style="inset:0">
+    <div class="photo" style="left:80px;top:168px;width:690px;height:518px"><img src="assets/img/koch-enoc.jpg" alt="Light-show image of palms, camels, a falcon, dunes and solar panels arranged in one national landscape"></div>
+    <p class="cap" style="left:80px;top:694px;width:690px">Light show, Emirates National Oil Company pavilion, Expo 2020. Koch notes solar power “as a new feature among many other icons of Emirati nationalism.” Photo: N. Koch (2022, p. 4), CC BY 4.0</p>
+    </div>
+    <div class="abs" data-on="0-0" style="left:830px;top:168px;width:690px">
+      <p class="lede">Sustainability becomes part of the story a nation tells about its identity, progress and belonging.</p><cite>Our paraphrase</cite>
+      <p style="margin-top:26px">Koch studies how “state-led discourse has tapped into sustainability tropes to reframe the country’s national identity and values as ‘green.’”</p><cite>(Koch, 2025, abstract)</cite>
+      <p style="margin-top:26px">She argues that political elites use it to build symbolic capital and legitimate their rule.</p><cite>(Koch, 2025, abstract)</cite>
+    </div>
+    <div class="abs" data-on="1-1" style="left:830px;top:160px;width:690px">
+      <blockquote style="font-size:37px;line-height:1.26;font-weight:300">“By working, making efforts and initiating actions <span class="mark-now"><strong>today</strong></span>, we are ensuring that we leave behind a legacy of stewardship for <span class="mark-next"><strong>future generations</strong></span>, just as our <span class="mark-past"><strong>ancestors</strong></span> did for us.”</blockquote>
+      <cite>President Sheikh Mohamed bin Zayed on the Year of Sustainability (UAE Ministry of Foreign Affairs, 2023)</cite>
+      <div class="rows" style="margin-top:22px">
+        <p><strong class="mark-past">Past.</strong> Environmental adaptation and heritage</p>
+        <p><strong class="mark-now">Present.</strong> Innovation and sustainability initiatives</p>
+        <p><strong class="mark-next">Future.</strong> A prosperous, resilient, low-carbon nation</p>
+      </div>
+    </div>
+    <div class="abs" data-on="2" style="left:80px;top:206px;width:1440px">
+      <p class="lede" style="font-size:50px;line-height:1.2;width:1300px">This is nationalism “from above.” It cannot tell us what every Emirati believes.</p><cite>(Koch, 2025, title; second sentence is our caution)</cite>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:64px" class="cols3">
+        <div><h3>Pride</h3><p style="margin-top:8px">“Look around … all this used to be desert.” An informant, asked about Sheikh Zayed</p><cite>(Ouis, 2002, p. 346, note 32)</cite></div>
+        <div><h3>Distance</h3><p style="margin-top:8px">In fieldwork from 1997 to 2001, Ouis met “no profound environmental awareness among most UAE citizens.”</p><cite>(Ouis, 2002, pp. 335, 342)</cite></div>
+        <div><h3>Exclusion</h3><p style="margin-top:8px">Almost 8 of the 9 million residents Günel counted were not citizens. Migrant labour makes the green landscapes the nation celebrates.</p><cite>(Günel, 2019, p. 17; Ouis, 2002, p. 341)</cite></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" data-n="14" data-sec="3" data-steps="2" data-shot="finance finance finance2" data-dark="1" data-glow="1" data-title="Where does the money come from?">
+  <div class="head" style="width:1200px"><h2>Where does the money come from?</h2></div>
+  <svg class="abs" data-on="0-0" data-wipe style="left:80px;top:172px" width="1440" height="216" viewBox="0 0 1440 216" role="img" aria-label="Flow from hydrocarbon production to revenues and accumulated capital, state investment institutions, renewable energy companies, green infrastructure and economic diversification, with a return flow keeping hydrocarbon investment going.">
+    <defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9A45C"/></marker></defs>
+    <path d="M20 40H1400" stroke="#D9A45C" stroke-width="6"/><path d="M590 40V180H20V52" stroke="#D9A45C" stroke-width="3" stroke-dasharray="9 7" fill="none" marker-end="url(#ab)"/>
+    <g fill="#171B1D" stroke="#D9A45C" stroke-width="5"><circle cx="20" cy="40" r="11"/><circle cx="268" cy="40" r="11"/><circle cx="590" cy="40" r="11"/><circle cx="840" cy="40" r="11"/><circle cx="1070" cy="40" r="11"/><circle cx="1290" cy="40" r="11"/></g>
+    <g font-size="22"><text x="36" y="86">Hydrocarbon</text><text x="36" y="114">production</text><text x="268" y="86">Revenues and</text><text x="268" y="114">accumulated capital</text><text x="604" y="86">State investment</text><text x="604" y="114">institutions</text><text x="840" y="86">Renewable</text><text x="840" y="114">companies</text><text x="1070" y="86">Green</text><text x="1070" y="114">infrastructure</text><text x="1290" y="86">Economic</text><text x="1290" y="114">diversification</text></g>
+    <text x="36" y="206" font-size="20">Investment in oil and gas continues</text>
+  </svg>
+  <div class="abs" data-on="0-0" style="left:80px;top:408px;width:1000px"><blockquote>As the economy stands, the “post-oil” future in the leadership’s vision “cannot be funded without oil money.”</blockquote><cite>(Koch, 2022, p. 1). Diagram: our synthesis of Koch (2022, pp. 1–9).</cite></div>
+  <div class="abs" data-on="1" style="left:80px;top:168px;width:1440px">
+    <h3 style="font-size:30px">Who has owned Masdar?</h3>
+    <div style="display:grid;grid-template-columns:380px 1fr;gap:64px;margin-top:18px">
+      <div style="border-top:1px solid var(--rule);padding-top:14px"><h3>2006 to 2022</h3><p style="margin-top:8px">Mubadala, Abu Dhabi’s state investment company, was sole owner.</p><cite>(Koch, 2022, pp. 3, 9)</cite></div>
+      <div style="border-top:1px solid var(--rule);padding-top:14px"><h3>From December 2022</h3>
+        <svg width="996" height="138" viewBox="0 0 996 138" style="margin-top:8px" role="img" aria-label="Renewables business: TAQA 43 percent, Mubadala 33 percent, ADNOC 24 percent. Green hydrogen business: ADNOC 43 percent, Mubadala 33 percent, TAQA 24 percent.">
+          <g font-size="20"><text x="0" y="36">Renewables</text><rect data-grow x="160" y="10" width="357" height="40" fill="#3C6575"/><rect data-grow x="519" y="10" width="273" height="40" fill="#D9C8AD"/><rect data-grow x="794" y="10" width="200" height="40" fill="#D9A45C"/><text x="174" y="37" style="fill:#fff">TAQA 43%</text><text x="533" y="37" style="fill:#171B1D">Mubadala 33%</text><text x="808" y="37" style="fill:#171B1D">ADNOC 24%</text>
+          <text x="0" y="98">Green hydrogen</text><rect data-grow x="160" y="72" width="357" height="40" fill="#D9A45C"/><rect data-grow x="519" y="72" width="273" height="40" fill="#D9C8AD"/><rect data-grow x="794" y="72" width="200" height="40" fill="#3C6575"/><text x="174" y="99" style="fill:#171B1D">ADNOC 43%</text><text x="533" y="99" style="fill:#171B1D">Mubadala 33%</text><text x="808" y="99" style="fill:#fff">TAQA 24%</text></g>
+        </svg><cite style="margin-top:0">Announced December 2021 (Koch, 2022, p. 9); completed December 2022 (Mubadala, 2022)</cite></div>
+    </div>
+  </div>
+  <div class="abs" data-on="2" style="left:80px;top:472px;width:1440px;display:grid;grid-template-columns:1fr 1fr;gap:64px">
+    <div><p><strong>The same day, 1 December 2021.</strong> ADNOC’s board announced a $127 billion spending plan for oil and gas operations.</p><cite>(Koch, 2022, p. 9)</cite></div>
+    <div><p><strong>So this is no simple handover from oil to green.</strong> Oil wealth funds institutions of a future beyond oil, and oil continues alongside them.</p><cite>Our synthesis of Koch (2022, pp. 9–10)</cite></div>
+  </div>
+  <p class="model" >Illustrative model</p>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" data-n="15" data-sec="3" data-steps="2" data-title="Changing the economy without abandoning oil">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head" style="width:1440px"><h2>Changing the economy without abandoning oil</h2></div>
+  <div class="abs" style="left:80px;top:168px;width:690px"><h3>Oil’s share of state revenue is projected to fall</h3><p class="cite" style="margin:2px 0 0">Hydrocarbon share of general government revenue, %</p><div id="c1"></div></div>
+  <div class="abs" style="left:830px;top:168px;width:690px"><h3>Oil output is projected to rise</h3><p class="cite" style="margin:2px 0 0">Crude oil production, million barrels per day</p><div id="c2"></div></div>
+  <p class="cite abs" style="left:80px;top:536px;width:1440px;margin:0">Solid: 2023–2024. Dashed: IMF estimates and projections made in late 2025, before the 2026 regional conflict and OPEC exit. Shares are our calculation (IMF, 2025, pp. 27, 29).</p>
+  <div class="abs" data-on="0-0" style="left:80px;top:598px;width:1440px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px">
+    <div><p><strong>Growth.</strong> Non-hydrocarbon GDP grew 5.0% in 2024; hydrocarbon GDP grew 1.0%.</p><cite>(IMF, 2025, p. 27)</cite></div>
+    <div><p><strong>Tourism.</strong> Travel and tourism contributed 13% of GDP in 2024.</p><cite>(UAE Ministry of Economy and Tourism, n.d.)</cite></div>
+    <div><p><strong>Finance.</strong> Abu Dhabi Global Market, founded 2015, promotes sustainable finance.</p><cite>(Koch, 2022, p. 5)</cite></div>
+  </div>
+  <div class="abs" data-on="1-1" style="left:80px;top:598px;width:1440px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px">
+    <div><h3>1. Activity outside oil</h3><p style="margin-top:6px">Tourism, trade, aviation and finance produce most of GDP.</p></div>
+    <div><h3>2. Development funded by oil</h3><p style="margin-top:6px">Non-oil sectors can still be built with petroleum wealth.</p></div>
+    <div><h3>3. Independence from oil revenue</h3><p style="margin-top:6px">Public finances would hold without it. The evidence does not show this yet.</p></div>
+    <cite style="grid-column:1/-1;margin:-30px 0 0">Our distinction. Without hydrocarbon revenue, the adjusted primary balance for 2024 is a deficit of 17.1% of non-hydrocarbon GDP (IMF, 2025, p. 29).</cite>
+  </div>
+  <div class="abs inv" data-panel data-on="2" style="left:0;top:582px;width:1600px;height:258px;background:#171B1D;padding:26px 80px;display:grid;grid-template-columns:400px 1fr 1fr;gap:50px">
+    <h3 style="font-family:var(--display);font-weight:300;font-size:44px;line-height:1.1">2026 put both sides to the test</h3>
+    <div><p>Regional conflict weighed on tourism, transport, trade and real estate, slowing the non-oil economy.</p><cite>(IMF, 2026)</cite></div>
+    <div><p>The UAE left OPEC on 1 May. The IMF expected oil growth to pick up as production increased.</p><cite>(Enerdata, 2026; IMF, 2026)</cite></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" data-n="16" data-sec="3" data-steps="2" data-shot="under" data-dark="1" data-glow="1" data-title="Technological transition or economic continuity?">
+  <div class="side" style="width:760px"></div><div class="band" style="left:760px;width:840px;height:190px"></div>
+  <div class="head" style="width:900px"><h2 style="font-size:60px">Technological transition or economic continuity?</h2></div>
+  <div class="abs rows" data-on="0-0" style="left:80px;top:232px;width:640px">
+    <p><strong>What it is.</strong> Carbon capture and storage takes CO₂ from industrial sites and injects it underground.<span class="cite">(Günel, 2019, p. 34)</span></p>
+    <p><strong>The climate frame.</strong> Lobbyists at COP17 presented it as a critical mitigation strategy.<span class="cite">(Günel, 2012, “Positions of criticality”)</span></p>
+    <p><strong>The oil link.</strong> Injected into ageing fields, CO₂ also pushes out more oil. It may extend a field’s life by up to 30%.<span class="cite">(Günel, 2012, “CCS controversies”)</span></p>
+  </div>
+  <div class="note" data-on="0-0" data-at="23,3,13.9" style="left:1290px;top:74px;width:280px"><h3>CO₂ goes down</h3><p>into a maturing oilfield</p></div>
+  <div class="note" data-on="0-0" data-at="6,1.4,13.9" style="left:960px;top:74px;width:290px"><h3>More oil comes up</h3><p>enhanced oil recovery</p></div>
+  <div class="abs" data-panel data-on="1" style="inset:0;background:#171B1D">
+    <div class="head" style="width:1440px"><h2 style="font-size:60px">Field notes from COP17, Durban, 2011</h2></div>
+    <div class="abs" style="left:80px;top:176px;width:1440px;display:grid;grid-template-columns:1fr 1fr;gap:34px 70px">
+      <div><blockquote style="font-size:31px">“What we are trying to achieve in putting together this document is constructive ambiguity.”</blockquote><cite>A CCS expert (Günel, 2012, “Constructive ambiguity”)</cite></div>
+      <div><blockquote style="font-size:31px">“It allows us to consume coal or oil, without worrying about the carbon emissions they produce.”</blockquote><cite>A Shell representative (Günel, 2012, “Positions of criticality”)</cite></div>
+      <div><blockquote style="font-size:31px">“… they don’t want their country to be used as a video game.”</blockquote><cite>Lisa of Greenpeace, relaying a West African delegate (Günel, 2012, “Bargaining devices”)</cite></div>
+      <div><blockquote style="font-size:31px">“We need to uplift our people and we will need coal for that.”</blockquote><cite>Another West African delegate (Günel, 2012, “Positions of criticality”)</cite></div>
+    </div>
+    <div class="abs" data-on="2" style="left:80px;top:600px;width:1440px;border-top:1px solid var(--rule);padding-top:22px">
+      <p class="lede" style="font-size:34px">A technology can enable environmental change and help an existing economic system continue.</p>
+      <p style="margin-top:12px;font-size:23px;width:1380px">Günel calls such responses “technical adjustments”: they extend technological complexity while closing off larger questions about how to live. The experts she met called the COP17 decision more symbolic than anything else, so aspiration should not be read as outcome.</p><cite>(Günel, 2019, p. 10; 2012, “Constructive ambiguity”). First sentence is our interpretation.</cite>
+    </div>
+  </div>
+  <p class="model" data-on="0-0">Illustrative section, not to scale</p>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" data-n="17" data-sec="4" data-title="Three mechanisms of national identity construction">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head" style="width:1440px"><h2>Three mechanisms of national identity construction</h2></div>
+  <svg class="abs" data-wipe style="left:0;top:150px" width="1600" height="690" viewBox="0 0 1600 690" aria-hidden="true">
+    <g fill="none">
+      <path d="M660 106V315M660 335V544" stroke="#8A7F6A" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M0 96H760C1000 96 980 303 1180 303" stroke="#A68A64" stroke-width="20"/>
+      <path d="M0 325H1180" stroke="#3C6575" stroke-width="20"/>
+      <path d="M0 554H760C1000 554 980 347 1180 347" stroke="#171B1D" stroke-width="20"/>
+    </g>
+  </svg>
+  <h3 class="abs" style="left:80px;top:190px;font-size:30px">Historical continuity</h3>
+  <p class="abs" style="left:80px;top:268px;width:540px;font-size:23px">Environmental adaptation, Sheikh Zayed’s legacy, heritage and resilience, water and resource security<span class="cite" style="margin-top:3px">(Ouis, 2002, pp. 337–343)</span></p>
+  <p class="abs" style="left:684px;top:316px;width:260px;font-size:21px;line-height:1.3">Heritage gives new technology a national past</p>
+  <h3 class="abs" style="left:80px;top:419px;font-size:30px">Material and symbolic transformation</h3>
+  <p class="abs" style="left:80px;top:497px;width:540px;font-size:23px">Masdar City, renewable and nuclear energy, exhibitions, COP28<span class="cite" style="margin-top:3px">(Günel, 2019, pp. 8–10; Koch, 2022, pp. 3–5)</span></p>
+  <p class="abs" style="left:684px;top:556px;width:260px;font-size:21px;line-height:1.3">Petroleum wealth helps pay for visible change</p>
+  <h3 class="abs" style="left:80px;top:648px;font-size:30px">Economic continuity</h3>
+  <p class="abs" style="left:80px;top:726px;width:720px;font-size:23px">Petroleum wealth, renewable investments, economic diversification, continued hydrocarbon production<span class="cite" style="margin-top:3px">(Koch, 2022, pp. 1–10)</span></p>
+  <div class="abs" style="left:1180px;top:298px;width:420px;height:354px;background:#4F604A;padding:32px 50px 20px 36px"><p style="font-family:var(--display);font-size:37px;line-height:1.18;color:#fff">A sustainable, technologically advanced, future-oriented national identity</p><p style="font-size:21px;margin-top:14px;color:#fff">as promoted by the state</p></div>
+  <p class="abs" style="left:1040px;top:716px;width:480px;font-size:21px">Our synthesis. It also concerns political authority: who gets to define the green future.<span class="cite" style="margin-top:3px">(Koch, 2025, abstract; Zumbraegel, 2022)</span></p>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" data-n="18" data-sec="4" data-steps="2" data-shot="whole whole wholeLow" data-dark="1" data-glow="1" data-title="Conclusion: beyond oil, but not necessarily without oil">
+  <div class="abs" data-on="0-1" style="inset:0;background:rgba(23,27,29,.9)">
+    <div class="head" style="width:1440px"><h2 style="font-size:60px">Conclusion: beyond oil, but not necessarily without oil</h2></div>
+    <p class="abs" style="left:80px;top:152px;width:1440px;color:#D9C8AD;font-size:24px">How does the UAE use sustainability initiatives to construct a national identity beyond oil while remaining economically dependent on petroleum?</p>
+    <div class="abs" style="left:80px;top:262px;width:1440px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px">
+      <div style="border-top:6px solid #A9C2A0;padding-top:18px"><h3 style="font-size:29px">National identity</h3><p style="margin-top:8px">Official narratives already present the nation as green, innovative and resilient.</p><cite>(Koch, 2025, abstract)</cite></div>
+      <div style="border-top:6px solid #7FA6B5;padding-top:18px"><h3 style="font-size:29px">Domestic energy system</h3><p style="margin-top:8px">Measurably changing: gas fell from 99% of electricity in 2008 to 72% in 2023.</p><cite>(Kamola-Cieślik et al., 2026, pp. 24–25)</cite></div>
+      <div style="border-top:6px solid #D9A45C;padding-top:18px"><h3 style="font-size:29px">Economic structure</h3><p style="margin-top:8px">Diversifying, yet hydrocarbons supplied 53% of state revenue in 2024.</p><cite>(our calculation from IMF, 2025, p. 29)</cite></div>
+    </div>
+    <p class="abs lede" style="left:80px;top:522px;width:1300px;font-size:31px">These three processes happen together, but not necessarily at the same rate.</p>
+    <p class="abs" data-on="1" style="left:80px;top:604px;width:1380px;font-size:28px;line-height:1.42">Sustainability initiatives help construct an identity centred on responsibility, innovation and resilience, using resources and institutions built on petroleum. They can bring real environmental and economic benefits <em>and</em> support the continuity of existing political and economic structures.</p>
+  </div>
+  <div class="abs" data-on="2" style="inset:0"><div class="abs" style="inset:0;background:none"></div>
+    <h2 class="abs" style="left:80px;top:62px;width:1440px;font-size:98px;line-height:1.04" data-build="wipe">A national identity beyond oil does not necessarily require an economy without oil.</h2></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" data-n="19" data-sec="4" data-title="Discussion">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head"><h2 style="font-size:44px">Discussion</h2></div>
+  <p class="abs lede" style="left:80px;top:206px;width:1240px;font-size:54px;line-height:1.2;font-weight:300">Can a petroleum-producing country construct a genuinely sustainable national identity without ending petroleum exports?</p>
+  <p class="abs lede" style="left:280px;top:518px;width:1240px;font-size:54px;line-height:1.2;font-weight:300">Does sustainability transform the UAE’s development model, or does it allow that model to evolve and continue?</p>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20a" data-n="20" data-sec="4" data-title="References: academic literature">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head"><h2 style="font-size:44px">References: academic literature</h2></div>
+  <div class="refs big">
+    <p>Günel, G. (2012). A dark art: Field notes on carbon capture and storage policy negotiations at COP17. <i>Ephemera, 12</i>(1/2), 33–41. https://ephemerajournal.org/contribution/dark-art-field-notes-carbon-capture-and-storage-policy-negotiations-cop17</p>
+    <p>Günel, G. (2019). <i>Spaceship in the desert: Energy, climate change, and urban design in Abu Dhabi</i>. Duke University Press.</p>
+    <p>Harris, P. G. (2024). COP28: Loss and damage, fossil fuels and the limits of climate diplomacy. <i>PLOS Climate, 3</i>(1), Article e0000351. https://doi.org/10.1371/journal.pclm.0000351</p>
+    <p>Jones, E., Qadir, M., van Vliet, M. T. H., Smakhtin, V., &amp; Kang, S. (2019). The state of desalination and brine production: A global outlook. <i>Science of the Total Environment, 657</i>, 1343–1356. https://doi.org/10.1016/j.scitotenv.2018.12.076</p>
+    <p>Kamola-Cieślik, M., Jomma, F., &amp; Sajadi, D. M. D. A. (2026). The energy transition of the United Arab Emirates 2008–2023: From Masdar City to COP28. <i>Baltic Journal of Economic Studies, 12</i>(3), 18–27. https://doi.org/10.30525/2256-0742/2026-12-3-18-27</p>
+    <p>Koch, N. (2022). Greening oil money: The geopolitics of energy finance going green. <i>Energy Research &amp; Social Science, 93</i>, Article 102833. https://doi.org/10.1016/j.erss.2022.102833</p>
+    <p>Koch, N. (2023). Sustainability spectacle and ‘post-oil’ greening initiatives. <i>Environmental Politics, 32</i>(4), 708–731. https://doi.org/10.1080/09644016.2022.2127481</p>
+    <p>Koch, N. (2025). Green nationalism from above: Authoritarian state power and the greening of UAE nationalism. <i>Nations and Nationalism, 31</i>(4), 946–965. https://doi.org/10.1111/nana.13042</p>
+    <p>Ouis, P. (2002). ‘Greening the Emirates’: The modern construction of nature in the United Arab Emirates. <i>Cultural Geographies, 9</i>(3), 334–347. https://doi.org/10.1191/1474474002eu252oa</p>
+    <p>Zumbraegel, T. (2022). <i>Political power and environmental sustainability in Gulf monarchies</i>. Palgrave Macmillan. https://doi.org/10.1007/978-981-19-4431-4</p>
+  </div>
+</section>
+<section class="slide" id="s20b" data-n="20" data-sec="4" data-title="References: official sources and statistics">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head" style="width:1440px"><h2 style="font-size:44px">References: official sources and statistics</h2></div>
+  <div class="refs">
+    <p>2026 UN Water Conference UAE. (2026, December 8). <i>UAE welcomes the world to 2026 UN Water Conference</i> [Press release]. https://www.unwaterconferenceuae.com/en/news/press-releases/uae-welcomes-the-world-2026-un-water-conference</p>
+    <p>Abu Dhabi Media Office. (2025). <i>Led by Emirates Nuclear Energy Company, Barakah Nuclear Energy Plant completes first year of full fleet operations</i>. https://www.mediaoffice.abudhabi/en/energy/led-by-emirates-nuclear-energy-company-barakah-nuclear-energy-plant-completes-first-year-of-full-fleet-operations/</p>
+    <p>Department of Culture and Tourism – Abu Dhabi. (n.d.). <i>Al Aflaj</i>. https://abudhabiculture.ae/en/cultural-heritage/intangible/unesco-ich-inscribed-elements/al-aflaj</p>
+    <p>Enerdata. (2026). <i>The UAE announces exit from OPEC effective 1 May 2026 after 59 years</i>. https://www.enerdata.net/publications/daily-energy-news/uae-announces-exit-opec-effective-1-may-2026-after-59-years.html</p>
+    <p>Intergovernmental Panel on Climate Change. (2006). Reporting guidance and tables. In <i>2006 IPCC guidelines for national greenhouse gas inventories</i> (Vol. 1, Chapter 8). https://www.ipcc-nggip.iges.or.jp/public/2006gl/</p>
+    <p>International Monetary Fund. (2025). <i>United Arab Emirates: 2025 Article IV consultation</i> (IMF Country Report No. 25/327). https://www.imf.org/en/publications/cr/issues/2025/12/08/united-arab-emirates-2025-article-iv-consultation-press-release-staff-report-and-statement-572397</p>
+    <p>International Monetary Fund. (2026, July 17). <i>IMF staff concludes visit to United Arab Emirates</i> (Press Release No. 26/250). https://www.imf.org/en/news/articles/2026/07/17/pr26250-united-arab-emirates-imf-staff-concludes-visit</p>
+    <p>Mubadala. (2022). <i>TAQA, ADNOC and Mubadala complete landmark transaction for stake in Masdar clean energy powerhouse</i>. https://www.mubadala.com/en/news/taqa-adnoc-and-mubadala-complete-landmark-transaction-stake</p>
+    <p>UAE Government. (n.d.). <i>National Food Security Strategy 2051</i>. https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/national-food-security-strategy-2051</p>
+    <p>UAE Government. (2026a). <i>The UAE’s Net Zero 2050 Strategy</i>. https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-net-zero-2050-strategy</p>
+    <p>UAE Government. (2026b). <i>The UAE Water Security Strategy 2036</i>. https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036</p>
+    <p>UAE Ministry of Economy and Tourism. (n.d.). <i>The contribution of the travel and tourism sector to the UAE’s GDP 2024</i>. https://www.moet.gov.ae/en/-/the-contribution-of-the-travel-and-tourism-sector-to-the-uae-s-g-1</p>
+    <p>UAE Ministry of Foreign Affairs. (2023, January 21). <i>UAE President announces 2023 as ‘Year of Sustainability’</i>. https://www.mofa.gov.ae/en/mediahub/news/2023/1/21/21-01-2023-uae</p>
+    <p>UN News. (2023, December 13). <i>COP28 ends with call to ‘transition away’ from fossil fuels; UN’s Guterres says phaseout is inevitable</i>. https://news.un.org/en/story/2023/12/1144742</p>
+  </div>
+</section>
+
+<section class="slide" id="s20c" data-n="20" data-sec="4" data-title="Image credits">
+  <div class="solid" style="--paper:#F5F1E8"></div>
+  <div class="head"><h2 style="font-size:44px">Image credits</h2></div>
+  <div class="refs big">
+    <p>Slide 1. Ruwais refinery, 2020. Rickmaj, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:ADNOC_Refining_Ruwais_Site-96.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 1. Masdar City campus, 2024. NNegm, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Masdar_City_Image.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 2. Ruwais refinery, 2020. Rickmaj, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:ADNOC_Refining_Ruwais_Site-187.jpg">Wikimedia Commons</a>.</p>
+    <p>Slides 2, 10. Shams 1, 2012. Masdar Official, CC BY-SA 2.0. <a href="https://commons.wikimedia.org/wiki/File:Shams_solar_power_plant.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 5. Falaj, Al Ain Oasis, 2016. Flounder Lee, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Falaj_in_Al_Ain_Oasis.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 5. Gulf and Trucial Coast, 1966. NASA, public domain. <a href="https://commons.wikimedia.org/wiki/File:GT-12_-_EARTH_SKY_-_IRAN,_TRUCIAL_COAST_(s66-63486).jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 6. Sheikh Zayed, 1998. R. D. Ward, US Department of Defense, public domain. <a href="https://commons.wikimedia.org/wiki/File:Zayid_bin_Sultan_Al_Nuhayyan_1998.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 8. Pod car, 2012. Jan Seifert, CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:Masdar_PRT_(1).jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 8. Masdar City construction, 2012. Jan Seifert, CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:Masdar_city_under_construction_2012.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 10. Barakah, 2017. Wikiemirati, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Barakah_nuclear_power_plant.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 11. Abu Dhabi Sustainability Week, 2023. Press Service of the President of Azerbaijan, CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:Ilham_Aliyev_attended_the_opening_ceremony_of_Abu_Dhabi_Sustainability_Week_02.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 11. Al Wasl Plaza, 2021. Dennis Sylvester Hurd, CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:Evening_Two_at_the_Expo_(51733837998).jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 12. Al Wasl dome, 2021. Ahmad Dalain, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:PTFE_mesh.jpg">Wikimedia Commons</a>.</p>
+    <p>Slide 12. Sultan Al Jaber, 2023. Claudio Centonze, European Commission, CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:Sultan_Ahmed_Al_Jaber,_President_designate_of_COP28,_at_the_European_Commission_-_P062345-110798.jpg">Wikimedia Commons</a>.</p>
+    <p>Slides 11, 13. Sustainable Finance Forum, 2020, and Emirates National Oil Company pavilion, 2022. Natalie Koch (2022, pp. 4, 6), CC BY 4.0.</p>
+    <p>All photographs are cropped, and some are darkened for legibility. The three-dimensional model is our own illustration. It is not to scale and is not evidence.</p>
+  </div>
+</section>
+
+<svg id="leads" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+<div id="strip"></div>
+<div id="foot"><div id="secs"></div><span id="pageno"></span></div>
+<div id="live" class="sr" aria-live="polite"></div>
+</div></div>
+
+<!-- viewer -->
+<div id="notes" class="glass"></div>
+<div id="grid" aria-label="All slides"><div id="gridin"></div></div>
+
+<header id="phead">
+  <button id="timer" title="Pause or resume">00:00</button>
+  <span id="clock"></span>
+  <div id="rehearse"></div>
+  <button id="pfs" hidden>Fill screen</button>
+  <button id="ppush" class="pbtn" hidden title="Send the slides to the other display (S)">Send slides to display</button>
+  <div id="pstat">
+    <button id="pdevs" title="Phone remote"></button>
+    <button id="pclk" title="Clicker"></button>
+    <button id="pgear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v2.200M12 18.300v2.200M3.500 12h2.200M18.300 12h2.200M6 6l1.550 1.550M16.450 16.450 18 18M6 18l1.550-1.550M16.450 7.550 18 6"/></svg></button>
+  </div>
+</header>
+<div id="pv">
+  <div class="lab" id="nextlab">Next</div>
+  <div id="nextwrap"></div>
+</div>
+<div id="pnotes"></div>
+
+<div id="start" class="scrim" role="dialog" aria-label="Settings">
+  <div class="sheet">
+    <div class="sheethead"><h2 id="starttitle">Settings</h2><button id="mskip" class="link">Done</button></div>
+    <p id="dstatus"></p>
+    <p class="grouplabel" id="picklabel">Show slides on</p>
+    <div class="group" id="picker"></div>
+    <div class="group">
+      <div class="rowi"><span>Fill the display</span><button id="sfull" role="switch" aria-checked="true" aria-label="Fill the display"></button></div>
+    </div>
+    <div class="group">
+      <button class="rowi" id="rowremote"><span>Phone remote</span><span class="val chev" id="remval">Off</span></button>
+      <div class="rowi" id="clkrow"><span>Clicker</span><span class="val" id="clkstate"></span><div class="mini"><button id="clkfind">Detect</button></div></div>
+    </div>
+    <div class="group" id="prow">
+      <div class="rowi"><span>Timer</span><div class="mini"><button id="tpause">Pause</button><button id="treset">Reset</button></div></div>
+      <div class="rowi" id="nsize"><span>Notes size</span><div class="mini"><button id="tsmall" aria-label="Smaller notes">−</button><button id="tlarge" aria-label="Larger notes">+</button></div></div>
+    </div>
+    <div class="group"><button class="rowi" id="rowhelp"><span>Keyboard shortcuts</span><span class="val chev"></span></button></div>
+    <button id="allow" class="btn primary" hidden>Find second display</button>
+    <div id="modes">
+      <button id="mslides" class="btn">Slides only</button>
+      <button id="mpres" class="btn primary">Start presenting</button>
+    </div>
+    <button id="mreset" class="link">Reset displays</button>
+  </div>
+</div>
+
+<div id="remote" class="scrim" role="dialog" aria-label="Phone remote">
+  <div class="sheet">
+    <div class="sheethead"><button id="rclose" class="link">Done</button></div>
+    <div id="rqrwrap"><div id="rqr"></div><div id="rok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 8 8 15-17"/></svg></div></div>
+    <h2 id="rtitle">Scan to connect</h2>
+    <p id="rhint"></p>
+    <p id="rstatus"></p>
+    <div id="rdevs" class="group"></div>
+    <a id="rlink" hidden></a>
+    <div id="rfoot"><button id="rnew">New code</button><button id="roff">Turn off</button></div>
+  </div>
+</div>
+
+<div id="help" class="scrim" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="sheet">
+    <div class="sheethead"><h2>Keyboard shortcuts</h2><button id="hclose" class="link">Done</button></div>
+    <dl>
+      <dt>Next</dt><dd><kbd>→</kbd><kbd>Space</kbd></dd>
+      <dt>Previous</dt><dd><kbd>←</kbd></dd>
+      <dt>First or last slide</dt><dd><kbd>Home</kbd><kbd>End</kbd></dd>
+      <dt>Jump to a slide</dt><dd><kbd>12</kbd><kbd>Return</kbd></dd>
+      <dt>Viewer or Presenter</dt><dd><kbd>P</kbd></dd>
+      <dt>All slides</dt><dd><kbd>G</kbd></dd>
+      <dt>Settings</dt><dd><kbd>D</kbd></dd>
+      <dt>Send slides to the projector</dt><dd><kbd>S</kbd></dd>
+      <dt>Erase drawing on this slide</dt><dd><kbd>E</kbd></dd>
+      <dt>Phone remote</dt><dd><kbd>R</kbd></dd>
+      <dt>Black screen</dt><dd><kbd>B</kbd></dd>
+      <dt>Full screen</dt><dd><kbd>F</kbd></dd>
+    </dl>
+  </div>
+</div>
+
+<div id="peek" class="glass"><img alt=""><div></div></div>
+<div id="jump" class="glass"></div>
+<div id="black"></div>
+
+<nav id="bar" class="glass" aria-label="Slide controls">
+  <div id="scrub" role="slider" aria-label="Slide position"></div>
+  <div id="row">
+    <button id="bprev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+    <span id="count"></span>
+    <button id="bnext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+    <div id="bstat"></div>
+    <div id="seg" role="group" aria-label="Mode">
+      <button data-m="viewer">Viewer</button>
+      <button data-m="presenter">Presenter</button>
+    </div>
+    <button id="bgrid" aria-label="All slides" title="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4.500" width="6.500" height="6.500" rx="1.600"/><rect x="13.500" y="4.500" width="6.500" height="6.500" rx="1.600"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.600"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.600"/></svg></button>
+    <button id="bpres" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v2.200M12 18.300v2.200M3.500 12h2.200M18.300 12h2.200M6 6l1.550 1.550M16.450 16.450 18 18M6 18l1.550-1.550M16.450 7.550 18 6"/></svg></button>
+    <button id="bfull" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4.500 9V6.500a2 2 0 0 1 2-2H9M15 4.500h2.500a2 2 0 0 1 2 2V9M19.500 15v2.500a2 2 0 0 1-2 2H15M9 19.500H6.500a2 2 0 0 1-2-2V15"/></svg></button>
+  </div>
+</nav>
+<script src="assets/deck.js"></script>
+</body>
+</html>
