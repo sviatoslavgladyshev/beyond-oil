@@ -195,7 +195,7 @@ function go(i, n = 0, instant = false) {
   const ui = (s.dataset.ui || (s.dataset.dark === '1' ? 'dark' : 'light')).split(' ');
   document.body.classList.toggle('dark', ui[Math.min(n, ui.length - 1)] === 'dark');
   document.body.classList.toggle('strip', 'shot' in s.dataset || 'strip' in s.dataset);
-  $('#pageno').textContent = `${s.dataset.n} / 20`;
+  $('#pageno').textContent = `${s.dataset.n} / 19`;
   $$('#secs button').forEach((b, j) => b.setAttribute('aria-current', String(j === +s.dataset.sec)));
   $('#live').textContent = s.dataset.title;
   try { history.replaceState(null, '', `${location.search}#${i + 1}${n ? '.' + n : ''}`); } catch { /* some browsers refuse this for local files */ }

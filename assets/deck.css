@@ -82,7 +82,7 @@ strong{font-weight:660}
 .refs.big p{font-size:20px}
 .mark-past{color:#E3B77C}.mark-now{color:#F5F1E8}.mark-next{color:#A9C2A0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#s20b .refs{top:132px}#s20b .refs p{margin-bottom:9px}
+#s19b .refs{top:132px}#s19b .refs p{margin-bottom:9px}
 [data-panel],[data-panel].vis{transition:none}
 [data-grow]{transform-box:fill-box;transform-origin:left}
 .measure b{transform-origin:left}
