@@ -34,16 +34,16 @@ li{list-style:none}
 .lede{font-family:var(--display);font-size:34px;line-height:1.3;font-weight:400}
 .head{position:absolute;left:80px;top:62px;width:980px}
 blockquote{font-family:var(--display);font-size:34px;line-height:1.3;text-wrap:pretty}
-cite,.cite{display:block;font:400 17px/1.4 var(--text);color:var(--ink);color:var(--cite);margin-top:8px}
+cite,.cite{display:block;font:400 19px/1.36 var(--text);color:var(--ink);color:var(--cite);margin-top:8px}
 cite i,.cite i{font-style:italic}
-.credit{position:absolute;font-size:14px;line-height:1.35;color:var(--cite)}
+.credit{position:absolute;font-size:16px;line-height:1.35;color:var(--cite)}
 .photo{position:absolute;overflow:hidden;background:var(--sand)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.cap{position:absolute;font-size:16px;line-height:1.4;color:var(--cite)}
+.cap{position:absolute;font-size:17px;line-height:1.4;color:var(--cite)}
 .note{position:absolute}
 .note h3{margin-bottom:4px}
 .note p{font-size:22px;line-height:1.38}
-.model{position:absolute;right:0;bottom:60px;font-size:15px;line-height:1;color:var(--cite);background:var(--paper);padding:9px 80px 5px 14px}
+.model{position:absolute;right:0;bottom:60px;font-size:16px;line-height:1;color:var(--cite);background:var(--paper);padding:9px 80px 5px 14px}
 .rows>*{padding:15px 0;border-top:1px solid var(--rule)}
 .num{font-family:var(--display);font-weight:300;letter-spacing:-.03em;line-height:.95}
 .band{position:absolute;left:0;top:0;width:1600px;background:var(--paper)}
@@ -82,7 +82,6 @@ strong{font-weight:660}
 .refs.big p{font-size:20px}
 .mark-past{color:#E3B77C}.mark-now{color:#F5F1E8}.mark-next{color:#A9C2A0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#s20b .refs{top:132px}#s20b .refs p{margin-bottom:9px}
 [data-panel],[data-panel].vis{transition:none}
 [data-grow]{transform-box:fill-box;transform-origin:left}
 .measure b{transform-origin:left}
@@ -97,5 +96,5 @@ strong{font-weight:660}
 .dep p{font-size:23px}
 .pillar{border-top:8px solid;padding:20px 24px 20px 0;min-height:300px}
 .pillar h3{font-size:31px}.pillar p{margin-top:10px;font-size:27px}
-.concl p{display:grid;grid-template-columns:430px 1fr 330px;gap:26px;align-items:baseline;font-size:24px;padding:20px 0}
+.concl p{display:grid;grid-template-columns:350px 1fr 370px;gap:26px;align-items:baseline;font-size:27px;padding:22px 0}
 .concl .cite{margin:0;text-align:right}

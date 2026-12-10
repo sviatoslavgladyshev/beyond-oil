@@ -12,7 +12,11 @@ function line(el, data, max, ticks, fmt, label) {
   let s = `<svg data-wipe width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${YEARS.map((q, i) => `${q} ${fmt(data[i])}`).join(', ')}">`;
   for (const t of ticks) s += `<path d="M${L} ${y(t)}H${W - R}" stroke="${t ? '#DDD3BF' : '#8A7F6A'}"/><text x="${L - 10}" y="${y(t) + 6}" font-size="17" text-anchor="end">${t}</text>`;
   YEARS.forEach((q, i) => { if (i % 2 || i === 0 || i === 7) s += `<text x="${x(i)}" y="${H - 8}" font-size="17" text-anchor="middle">${q}</text>`; });
-  s += `<path d="M${pts(0, 2)}" fill="none" stroke="#171B1D" stroke-width="3.5"/><path d="M${pts(1, 8)}" fill="none" stroke="#171B1D" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round"/>`;
+  // three kinds of figure: reported (solid), IMF estimate for 2025 (dashed), IMF projection (dotted, shaded)
+  const yb = H - B;
+  s = s.replace('>', `><rect x="${x(2)}" y="${T}" width="${x(7) - x(2)}" height="${yb - T}" fill="#EADFCB" opacity=".6"/>`);
+  s += `<path d="M${pts(0, 2)}" fill="none" stroke="#171B1D" stroke-width="4"/><path d="M${pts(1, 3)}" fill="none" stroke="#171B1D" stroke-width="3.5" stroke-dasharray="12 7"/><path d="M${pts(2, 8)}" fill="none" stroke="#171B1D" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round"/>`;
+  s += `<g font-size="17"><text x="${x(0) + 4}" y="${yb - 34}">Reported</text><text x="${x(2) - 4}" y="${yb - 10}" text-anchor="end">Estimate, 2025</text><text x="${(x(2) + x(7)) / 2}" y="${yb - 10}" text-anchor="middle">Projections, 2026–2030</text></g><circle cx="${x(2)}" cy="${y(data[2])}" r="5" fill="#A68A64"/>`;
   for (const i of [1, 7]) s += `<circle cx="${x(i)}" cy="${y(data[i])}" r="6" fill="${i === 1 ? '#171B1D' : '#F5F1E8'}" stroke="#171B1D" stroke-width="3"/><text x="${i === 1 ? x(i) : x(i) + 14}" y="${i === 1 ? y(data[i]) - 15 : y(data[i]) + 8}" font-size="23" font-weight="640" text-anchor="${i === 1 ? 'middle' : 'start'}">${fmt(data[i])}</text>`;
   s += '<g class="tip" style="display:none"><path stroke="#8A7F6A"/><circle r="6" fill="#A68A64"/><rect width="150" height="34" fill="#171B1D"/><text font-size="18" style="fill:#F5F1E8" text-anchor="middle"></text></g></svg>';
   el.innerHTML = s;
